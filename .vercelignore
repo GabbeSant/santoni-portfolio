@@ -1,0 +1,9 @@
+entrega/
+art-sources/
+references/
+prompt.md
+docs/
+.qa/
+.cache/
+test-results/
+playwright-report/

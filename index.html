@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      try {
+        const root = document.documentElement
+        if (localStorage.getItem('santoni.theme') === 'light') root.dataset.theme = 'light'
+        if (localStorage.getItem('santoni.language') === 'en') root.lang = 'en'
+        if (localStorage.getItem('santoni.paused') === 'yes') root.dataset.paused = 'true'
+      } catch {}
+    </script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2">
+    <link rel="icon" type="image/svg+xml" href="/santoni.svg" />
+    <meta name="theme-color" content="#5300ef" />
+    <title>Gabriel Santoni — Desenvolvedor de Software</title>
+    <meta name="description" content="Projetos de software e ilustrações de Gabriel Santoni, em São Paulo, Brasil." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Gabriel Santoni" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!--metadata-->
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

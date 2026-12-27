@@ -1,0 +1,118 @@
+{
+  "lighthouse": "13.9.1",
+  "host": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "samples": [
+    {
+      "device": "mobile",
+      "rows": [
+        {
+          "time": "2026-12-27T20:45:47.652Z",
+          "performance": 99,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "first-contentful-paint": 758.2224000000001,
+          "largest-contentful-paint": 2258.2223999999997,
+          "total-blocking-time": 55.38879999999995,
+          "cumulative-layout-shift": 0.00001856912140128601,
+          "speed-index": 1622.7120740004812,
+          "total-byte-weight": 482373
+        },
+        {
+          "time": "2026-12-27T20:46:10.179Z",
+          "performance": 98,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "first-contentful-paint": 756.3444,
+          "largest-contentful-paint": 2256.3444,
+          "total-blocking-time": 62.5,
+          "cumulative-layout-shift": 0,
+          "speed-index": 2440.722115996191,
+          "total-byte-weight": 482373
+        },
+        {
+          "time": "2026-12-27T20:46:32.194Z",
+          "performance": 98,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "first-contentful-paint": 756.6135999999999,
+          "largest-contentful-paint": 2256.6135999999997,
+          "total-blocking-time": 67,
+          "cumulative-layout-shift": 0,
+          "speed-index": 2539.2369419997276,
+          "total-byte-weight": 482373
+        }
+      ],
+      "median": {
+        "performance": 98,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "first-contentful-paint": 756.6135999999999,
+        "largest-contentful-paint": 2256.6135999999997,
+        "total-blocking-time": 62.5,
+        "cumulative-layout-shift": 0,
+        "speed-index": 2440.722115996191,
+        "total-byte-weight": 482373
+      }
+    },
+    {
+      "device": "desktop",
+      "rows": [
+        {
+          "time": "2026-12-27T20:45:58.553Z",
+          "performance": 95,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "first-contentful-paint": 209.8363,
+          "largest-contentful-paint": 609.6726,
+          "total-blocking-time": 175,
+          "cumulative-layout-shift": 0.00003476618845138294,
+          "speed-index": 794.0702149992541,
+          "total-byte-weight": 582339
+        },
+        {
+          "time": "2026-12-27T20:46:20.942Z",
+          "performance": 100,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "first-contentful-paint": 210.36059999999998,
+          "largest-contentful-paint": 610.3606,
+          "total-blocking-time": 0,
+          "cumulative-layout-shift": 0.00003476618845138294,
+          "speed-index": 723.8532897513305,
+          "total-byte-weight": 582339
+        },
+        {
+          "time": "2026-12-27T20:46:43.297Z",
+          "performance": 98,
+          "accessibility": 100,
+          "best-practices": 100,
+          "seo": 100,
+          "first-contentful-paint": 214.4051,
+          "largest-contentful-paint": 608.8102,
+          "total-blocking-time": 110,
+          "cumulative-layout-shift": 0.00003476618845138294,
+          "speed-index": 798.2792505831744,
+          "total-byte-weight": 582339
+        }
+      ],
+      "median": {
+        "performance": 98,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "first-contentful-paint": 210.36059999999998,
+        "largest-contentful-paint": 609.6726,
+        "total-blocking-time": 110,
+        "cumulative-layout-shift": 0.00003476618845138294,
+        "speed-index": 794.0702149992541,
+        "total-byte-weight": 582339
+      }
+    }
+  ]
+}

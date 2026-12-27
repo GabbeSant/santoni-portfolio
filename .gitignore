@@ -1,0 +1,14 @@
+node_modules/
+entrega/
+dist/
+.qa/
+.cache/
+test-results/
+playwright-report/
+.vercel/
+.env*
+!.env.example
+*.local
+*.log
+Thumbs.db
+.DS_Store
