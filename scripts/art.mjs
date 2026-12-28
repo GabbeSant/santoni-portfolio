@@ -20,7 +20,7 @@ await convert('art-sources/gabriel.png', 'characters/gabriel', [860, 1254], 86)
 await convert('art-sources/pet.png', 'characters/ourico', [400, 860], 87)
 await convert('art-sources/coffee.png', 'projects/coffee', [240, 720, 1440], 79)
 
-const names = ['shadows', 'nocti', 'sonic', 'goku', 'sonic-exe', 'undertale', 'spike', 'rick']
+const names = ['shadows', 'japanese-owl', 'sonic', 'goku', 'sonic-exe', 'undertale', 'spike', 'rick']
 const refs = (await readdir('references/illustrations')).filter((file) => file.endsWith('.webp')).sort()
 for (const [i, name] of names.entries()) {
   const original = 'references/illustrations/' + refs[i]

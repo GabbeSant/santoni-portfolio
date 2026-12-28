@@ -1,14 +1,6 @@
 import { copy as c } from './profile'
 
-export const art = [
-  [
-    'nocti',
-    'Nocti',
-    c(
-      'Estudo de personagem para o AURA. A coruja de asas abertas ainda no papel.',
-      'A character study for AURA. Nocti with wings spread, still on paper.',
-    ),
-  ],
+const fanArt = [
   [
     'shadows',
     'Hollow Knight',
@@ -66,6 +58,53 @@ export const art = [
     ),
   ],
 ] as const
+
+const designs = [
+  ['david', 'David', c('Tipografia vertical sobre amarelo e camadas de cor.', 'Vertical type on yellow with overlapping layers of color.')],
+  ['eren', 'Eren', c('Retrato em verde sobre uma sequência de quadrinhos em preto e branco.', 'A green portrait over black-and-white manga panels.')],
+  ['okarun', 'Okarun', c('Letras em contorno e diagonais vermelhas.', 'Outlined type and red diagonals.')],
+  ['draculaura', 'Draculaura', c('Retratos em rosa com letras altas e padronagem xadrez.', 'Pink portraits with tall lettering and a check pattern.')],
+  ['gon', 'Gon', c('Recortes sobre fundo vermelho com caracteres japoneses.', 'Cutouts against red with Japanese lettering.')],
+] as const
+
+type Artwork = {
+  slug: string
+  title: ReturnType<typeof c>
+  caption: ReturnType<typeof c>
+  category: 'traditional' | 'digital' | 'design'
+  kind: 'original' | 'fan' | 'design'
+  width: number
+  height: number
+}
+
+export const art: Artwork[] = [
+  {
+    slug: 'japanese-owl', title: c('Coruja japonesa', 'Japanese owl'), category: 'traditional', kind: 'original', width: 744, height: 992,
+    caption: c(
+      'Criei esta coruja de faixa japonesa e quimono para minha mãe usar em atividades pedagógicas na educação infantil.',
+      'I created this owl in a Japanese headband and kimono for my mother to use in preschool activities.',
+    ),
+  },
+  {
+    slug: 'aura-nocti-original', title: c('Nocti', 'Nocti'), category: 'digital', kind: 'original', width: 991, height: 991,
+    caption: c(
+      'Desenhei a Nocti, coruja roxa de óculos grandes e capa azul, para o AURA. A modelagem 3D teve auxílio de IA.',
+      'I designed Nocti, a purple owl with large glasses and a blue cape, for AURA. AI assisted with the 3D modeling.',
+    ),
+  },
+  ...fanArt.map(([slug, title, caption]) => ({
+    slug, title: c(title, title), caption, kind: 'fan' as const,
+    width: slug === 'shadows' ? 992 : slug === 'sonic-exe' ? 694 : 744, height: 992,
+    category: slug === 'shadows' ? 'digital' as const : 'traditional' as const,
+  })),
+  ...designs.map(([slug, title, detail]) => ({
+    slug: '10-minutes-' + slug, title: c(title, title), category: 'design' as const, kind: 'design' as const, width: 1280, height: 720,
+    caption: c(
+      detail.pt + ' Edição e composição no Canva por Gabriel Santoni com imagens preexistentes.',
+      detail.en + ' Edited and composed in Canva by Gabriel Santoni using existing images.',
+    ),
+  })),
+]
 
 export const illustration = (slug: string, small = false) =>
   '/artwork/illustrations/' + slug + (small ? '-420' : '') + '.webp'

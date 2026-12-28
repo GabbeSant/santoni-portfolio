@@ -1,6 +1,6 @@
 {
   "name": "santoni-portfolio",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -13,6 +13,11 @@
     "preview": "vite preview",
     "lint": "eslint src tests",
     "test": "playwright test",
+    "check": "npm run lint && npm run typecheck",
+    "test:smoke": "playwright test -g \"teclado, atalhos|menu móvel|documentos pré-renderizados\"",
+    "test:gallery": "playwright test -g \"galeria|axe WCAG A e AA /artwork\"",
+    "test:skills": "playwright test -g \"competências|setas na grade|grade, cristal\"",
+    "qa:full": "npm run lint && npm run build && npm test",
     "captures": "node scripts/captures.mjs"
   },
   "dependencies": {

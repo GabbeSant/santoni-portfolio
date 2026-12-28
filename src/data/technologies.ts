@@ -90,6 +90,10 @@ export const skills = {
     'Estudo como uma aplicação Python separa rotas em módulos. O painel OFX é uma referência de leitura para entender os blueprints do Flask.',
     'I study how Python applications split routes into modules. The OFX dashboard is a code reading example for Flask blueprints.',
   )),
+  excel: skill('Microsoft Excel', 'data', '#65db9d', 'coursework', c(
+    'Utilizei o Excel durante a disciplina de Ciência de Dados para trabalhar com planilhas e interpretar informações em exercícios acadêmicos.',
+    'I used Excel in my Data Science course to work with spreadsheets and interpret information in class exercises.',
+  )),
   sql: skill('SQL', 'data', '#91d3ff', 'coursework', c(
     'No HEMEC, estudei como relacionar patrimônio, chamados e ordens de serviço para recuperar o histórico de manutenção.',
     'In HEMEC, I studied how to link assets, requests and work orders to retrieve maintenance history.',
@@ -138,9 +142,13 @@ export const skills = {
     'No RonaldoV4, associei a leitura dos sensores ao acionamento que encaminha cada material para sua saída.',
     'In RonaldoV4, I linked sensor readings to the actuator sequence that routes each material to its destination.',
   )),
+  canva: skill('Canva', 'creative', '#46deeb', 'study', c(
+    'Utilizo o Canva em estudos de composição gráfica, tipografia, identidade visual e materiais de apresentação.',
+    'I use Canva to study graphic composition, typography, visual identity and presentation materials.',
+  )),
   drawing: skill(c('Ilustração tradicional', 'Traditional illustration'), 'creative', '#d5acff', 'personal', c(
-    'Desenhei a Nocti no papel antes de vê-la no aplicativo. As asas abertas ajudaram a definir a silhueta da coruja.',
-    'I drew Nocti on paper before seeing her in the app. Her spread wings helped define the owl’s silhouette.',
+    'Desenhei a coruja de quimono e faixa japonesa para minha mãe usar em atividades na educação infantil.',
+    'I drew the owl in a kimono and Japanese headband for my mother to use in preschool activities.',
   )),
   digital: skill(c('Ilustração digital', 'Digital illustration'), 'creative', '#eea1f6', 'study', c(
     'Além do papel, exploro desenho digital em estudos pessoais. A ilustração provisória da capa deste site foi gerada por IA.',

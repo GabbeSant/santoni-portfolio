@@ -146,9 +146,19 @@ test('menu móvel, sobre, contato, mascote e retorno', async ({ page }) => {
 test('galeria, filtros, teclado e restauração de foco', async ({ page }) => {
   await page.goto('/artwork')
   const work = page.locator('.gallery button')
-  await expect(work).toHaveCount(8)
+  await expect(work).toHaveCount(14)
+  for (const [name, count] of [['Tradicional', 7], ['Digital', 2], ['Design gráfico', 5]] as const) {
+    await page.getByRole('button', { name, exact: true }).click()
+    await expect(work).toHaveCount(count)
+    if (count === 5) {
+      await expect(work.first()).toContainText('David')
+      await expect(work.nth(1)).toContainText('Eren')
+    }
+  }
   await page.getByRole('button', { name: 'Autoral', exact: true }).click()
-  await expect(work).toHaveCount(1)
+  await expect(work).toHaveCount(2)
+  await expect(work.first()).toContainText('Coruja japonesa')
+  await expect(work.last()).toContainText('Nocti')
   await page.locator('.filters button').last().click()
   await expect(work).toHaveCount(7)
   await work.first().focus()

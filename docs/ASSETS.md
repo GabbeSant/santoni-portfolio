@@ -33,7 +33,7 @@ As imagens em `references/illustrations` foram fornecidas junto com o briefing. 
 | Final do nome original | Destino | Conteúdo apresentado | Dimensões |
 | --- | --- | --- | --- |
 | `17_00_22` | `shadows.webp` | Estudo em preto e branco associado a Hollow Knight | 992 × 992 |
-| `17_00_26` | `nocti.webp` | Estudo em papel identificado como a coruja do AURA | 744 × 992 |
+| `17_00_26` | `japanese-owl.webp` | Coruja de quimono para atividades de educação infantil | 744 × 992 |
 | `17_00_29` | `sonic.webp` | Estudo de movimento de Sonic | 744 × 992 |
 | `17_00_31` | `goku.webp` | Dois estudos de Dragon Ball | 744 × 992 |
 | `17_00_33` | `sonic-exe.webp` | Interpretação de Sonic.EXE | 694 × 992 |
@@ -41,7 +41,7 @@ As imagens em `references/illustrations` foram fornecidas junto com o briefing. 
 | `17_00_38` | `spike.webp` | Retrato associado a Cowboy Bebop | 744 × 992 |
 | `17_00_46` | `rick.webp` | Retrato de Rick and Morty | 744 × 992 |
 
-Os nomes descritivos dos estudos resultam da inspeção visual e podem ser corrigidos em `src/data/art.ts`. O briefing identifica Gabriel como criador da coruja. A identificação do esboço é uma interpretação do material anexado. Os direitos dos personagens de terceiros continuam com os respectivos titulares. Não há licença aberta presumida para os desenhos.
+Os nomes descritivos dos estudos resultam da inspeção visual e podem ser corrigidos em `src/data/art.ts`. Gabriel confirmou que a coruja japonesa é uma criação para sua mãe. Os direitos dos personagens de terceiros continuam com os respectivos titulares. Não há licença aberta presumida para os desenhos.
 
 ## Arquivos públicos dos projetos
 
@@ -51,7 +51,7 @@ Materiais do [AURA](https://github.com/GabbeSant/aura-project/tree/e67a52d57fd5b
 | --- | --- |
 | AURA · `website/public/images/nocti.webp` | `nocti` em 170 e 620 px |
 | AURA · `website/public/images/aura-friends.webp` | `friends` em 940 px |
-| AURA · `hardware/aura-prototype-active-leds.jpeg` | `prototype` em 1.100 px |
+| AURA · `hardware/aura-prototype-active-leds.jpeg` | `aura-physical-aura-physical-prototype-1100.webp.webp` |
 | AURA · `docs/screenshots/nocti-profile.png` | `profile` em 1.366 px |
 | AURA · `docs/screenshots/website-home-desktop.png` | `aura-site` em 1.366 px |
 | HEMEC · `docs/telas/dashboard.png` | `dashboard` em 280, 780 e 1.366 px |
@@ -67,3 +67,19 @@ O favicon, a marca, o cristal de fallback, as faixas, os padrões e a textura de
 As fontes locais Anton, Manrope e Barlow Condensed vêm dos pacotes Fontsource, com SIL Open Font License 1.1. Os avisos estão em `public/licenses`. Os demais pacotes mantêm as próprias licenças. Este inventário não transfere nem amplia direitos de uso.
 
 As três referências de marca, os dois conceitos, as sete inspirações e `references/prototype/Santoni.html` foram inspecionados para definir a direção. Nenhum conceito ou página inteira virou fundo da interface. `public/social.jpg` é uma captura real da capa em 1.200 × 630, gerada por `scripts/captures.mjs` para os metadados. As capturas de QA ficam em `docs/screenshots`.
+
+## Behind the Cube · 0.3.0
+
+Fontes privadas em `references/novas imagens`. Derivados em `public/artwork`, recortados ou redimensionados com Sharp, WebP sem EXIF. As obras em illustrations têm miniaturas de 420 px. Os pictogramas de Excel e Canva foram desenhados no sprite local.
+
+| Fonte | Uso e decisão |
+| --- | --- |
+| 11200424form_sesi… | characters/gabriel-sesi-graduation.webp, 960 × 1200. Retrato individual, recorte sem retoque facial. A foto de grupo 11185150 ficou de fora. |
+| IMG-20251024-WA0000 | illustrations/aura-nocti-original.webp, original do AURA. O desenho antes identificado com esse nome passou a japanese-owl. |
+| David, Eren, Okarun, DRACULAURA, Gon | illustrations/10-minutes-*.webp, 1280 × 720. Edição e composição de Gabriel no Canva. Antes da divulgação, identificar fontes, creditar ilustradores e verificar permissões para cada peça. |
+| 26-EXT-ADS1-BANNER.pdf | Banner e slides (`Libras-na-Pratica.pdf`) somente na pasta privada. A autorização de uso da imagem da pessoa retratada está pendente. Créditos do projeto coletivo, conforme o banner — Arthur Reis, Beatriz Alburqueque, Bruno Gomes, Felipe Saadi, Gabriel Santoni, Guilherme Rodrigues, Gustavo Maschette e Jefferson José. Orientação de Caio Vinicius. |
+| PNGs 13_42_29 e 13_42_24 | projects/aura-wooden-prototype.webp usa a montagem sem pessoas do primeiro registro. O segundo ficou de fora. A foto com LEDs já existia em aura-physical-prototype-1100.webp. |
+| PNGs 13_42_37 e 13_42_47 | projects/smart40-production-line.webp e projects/industrial-automation-station.webp. Enquadramento da planta sem rosto de terceiros e detalhe da estação. Registros de laboratório, sem atribuição de código. |
+| PNGs 13_42_41, 44 e 50 | Detalhes redundantes, baixa resolução ou quadro de aula. Sem uso público. |
+
+Gabriel selecionou e forneceu as fotografias industriais, os registros do AURA e as demais fotos desta pasta. Os arquivos chamados “Imagem do ChatGPT” são fotografias que ele já havia anexado à conversa e baixou novamente. O nome vem desse download. O fornecimento registra a origem dos arquivos recebidos. A autoria, os créditos de terceiros e a autorização para publicar cada imagem são informações distintas.

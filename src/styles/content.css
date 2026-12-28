@@ -305,13 +305,14 @@
   margin-top: 0.4em;
   font-size: clamp(0.98rem, 1.1vw, 1.2rem);
 }
-.sketches {
+.portrait {
+  isolation: isolate;
   position: relative;
   display: grid;
   place-items: center;
   padding: 12% 0;
 }
-.sketches::before {
+.portrait::before {
   content: '';
   position: absolute;
   inset: 0 4%;
@@ -319,33 +320,27 @@
   transform: skew(-9deg);
   z-index: -1;
 }
-.sketches > img,
-.sketches figure {
-  width: 67%;
+.portrait figure {
+  width: 74%;
+  position: relative;
+  background: white;
+  transform: rotate(4deg);
+  padding: 2%;
+  color: #0b0720;
   box-shadow: var(--shadow);
 }
-.sketches > img {
-  position: absolute;
-  transform: rotate(-11deg) translate(-10%, -5%);
-  border: 10px solid #f4f5ff;
+.portrait img {
+  clip-path: polygon(0 0, 88% 0, 100% 10%, 100% 100%, 0 100%);
 }
-.sketches figure {
-  background: white;
-  transform: rotate(7deg) translate(10%, 4%);
-  padding: 2.5%;
-  color: #0b0720;
-}
-.sketches figure::before {
+.portrait::after {
   content: '';
-  width: 43%;
-  height: 8%;
-  transform: rotate(-13deg);
-  background: #d4bdffba;
   position: absolute;
-  left: 27%;
-  top: -4%;
+  inset: 16% 5% 14%;
+  background: linear-gradient(145deg, #af83ff, #5822dc);
+  clip-path: polygon(0 16%, 100% 0, 95% 84%, 5% 100%);
+  z-index: -1;
 }
-.sketches figcaption {
+.portrait figcaption {
   display: flex;
   gap: 7px;
   position: relative;
@@ -355,10 +350,10 @@
   font-size: clamp(1.25rem, 2vw, 2.3rem);
   text-transform: uppercase;
 }
-.sketches span {
+.portrait span {
   color: var(--violet);
 }
-.sketches .spark {
+.portrait .spark {
   color: var(--violet);
   width: 10%;
   right: 0;
@@ -544,7 +539,7 @@
   .story .display {
     font-size: clamp(2.7rem, 11.4vw, 4rem);
   }
-  .sketches {
+  .portrait {
     width: 92%;
     max-width: 480px;
     margin: auto;

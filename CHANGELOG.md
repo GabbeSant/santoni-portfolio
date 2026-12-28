@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 0.3.0 · Behind the Cube · 28 de dezembro de 2026
+
+- Retrato escolar do SESI e trajetória bilíngue. Identificação corrigida da coruja japonesa e de Nocti.
+- Galeria com 14 peças, filtros por categoria e 10 MINUTES. Banner e slides de Libras na Prática mantidos como referências privadas.
+- Excel e Canva na grade. Montagem do AURA e registros de laboratório de RonaldoV4 e SMART 4.0.
+- Mapas de manutenção, comandos de validação direcionados e registro de créditos pendentes em docs/ASSETS.md.
+
 ## 0.2.0 · Show Your Work · 28 de dezembro de 2026
 
 ### Experiência

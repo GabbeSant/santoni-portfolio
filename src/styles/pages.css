@@ -133,7 +133,7 @@
 }
 .big-art {
   margin: auto;
-  max-height: calc(100dvh - 210px);
+  max-height: max(100px, calc(100dvh - 210px));
   max-width: 100%;
   width: auto;
   object-fit: contain;
@@ -404,7 +404,7 @@
     font-size: 0.85rem;
   }
   .lightbox .big-art {
-    max-height: calc(100dvh - 260px);
+    max-height: max(100px, calc(100dvh - 280px));
   }
   .contribution,
   .case-copy,
@@ -446,3 +446,14 @@
     min-height: auto;
   }
 }
+
+.gallery .collection {
+  grid-column: 1 / -1;
+  padding-top: 2rem;
+  border-top: var(--rule);
+}
+.collection p { max-width: 75ch; margin-top: .75rem; }
+.gallery button[data-kind="design"] { grid-column: span 2; margin-top: 0; }
+.lab-photo { margin: 20px; }
+.lab-photo img { width: 100%; }
+.lab-photo figcaption { margin-top: .65rem; color: var(--muted); font-size: .875rem; }

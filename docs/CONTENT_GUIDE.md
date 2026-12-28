@@ -40,11 +40,11 @@ Para criar outro destaque completo, siga estas etapas.
 
 ## Desenhos, fotos e galeria
 
-`src/data/art.ts` associa as obras aos arquivos de `public/artwork/illustrations`. Atualmente a primeira entrada é o estudo da Nocti, autoral. Os demais trabalhos são apresentados como fan arts. A home mostra as quatro primeiras entradas. Para incluir uma segunda obra original, passe o tipo de cada obra para os dados e altere o filtro em `Gallery.tsx`, que usa o identificador `nocti`.
+`src/data/art.ts` registra categoria, tipo, dimensões e textos PT/EN. A home mostra as quatro primeiras entradas. A coruja japonesa é a ilustração pedagógica e Nocti é a coruja roxa do AURA. Confira as fontes em [ASSETS](ASSETS.md).
 
 Para usar a rotina local de reprodução, preserve a ordem dos oito arquivos em `references/illustrations` e a lista correspondente em `scripts/art.mjs`. Acrescente os novos arquivos com nomes estáveis e confira a ordem antes de regenerar. O script atual espera ilustrações WebP. Para trocar uma única arte manualmente, substitua também a miniatura com sufixo `-420.webp` e mantenha a proporção. Atualize a origem do arquivo para que uma próxima execução do script não desfaça a troca.
 
-Não há fotografia de Gabriel no material recebido. O bloco `Story` usa fotos de desenhos. Para incluir uma foto própria, exporte uma versão de cerca de 900 px de largura, retire metadados pessoais e troque o `img` da moldura em `About.tsx`. Atualize dimensões, descrição, legenda e permissões. Para personagem, mascote e café, consulte [o inventário](ASSETS.md).
+A foto individual do SESI em Story usa characters/gabriel-sesi-graduation.webp. Preserve o enquadramento, a legenda escolar e a privacidade dos originais.
 
 ## Revisão rápida
 

@@ -266,8 +266,8 @@ export const archive: ArchiveProject[] = [
       'A lab station identifies materials and routes each part to its destination.',
     ),
     detail: c(
-      'A leitura dos sensores determina o próximo passo da sequência. O controlador aciona os atuadores para separar os materiais. A ilustração mostra o princípio de funcionamento.',
-      'Sensor readings determine the next step in the sequence. The controller drives the actuators to sort materials. The illustration shows the underlying principle.',
+      'A leitura dos sensores determina o próximo passo da sequência. O controlador aciona os atuadores para separar os materiais. A ilustração do cartão mostra o princípio de funcionamento.',
+      'Sensor readings determine the next step in the sequence. The controller drives the actuators to sort materials. The card illustration shows the underlying principle.',
     ),
     role: c(
       'Programei o sequenciamento e a classificação em Texto Estruturado para um CLP Rockwell durante as atividades de laboratório.',
@@ -292,8 +292,8 @@ export const archive: ArchiveProject[] = [
       'A team project on industrial dispatch and efficiency metrics. My involvement was limited.',
     ),
     detail: c(
-      'A equipe reuniu eventos da expedição e indicadores de eficiência dos equipamentos (OEE) em um painel. A captura real mostra uma reprodução com dados de teste.',
-      'The team brought dispatch events and overall equipment effectiveness (OEE) together in a dashboard. The screenshot shows a replay using test data.',
+      'A equipe reuniu eventos da expedição e indicadores de eficiência dos equipamentos (OEE) em um painel. A captura no cartão mostra uma reprodução com dados de teste.',
+      'The team brought dispatch events and overall equipment effectiveness (OEE) together in a dashboard. The card screenshot shows a replay using test data.',
     ),
     role: c(
       'Acompanhei parte do trabalho de integração. As tecnologias listadas descrevem a solução do grupo.',
@@ -322,6 +322,7 @@ export const references: { label: Copy; href: string; skills: SkillId[] }[] = [
     href: repository('OFX-Dashboard') + '/blob/main/Teste_Importacao_OFX/app.py',
     skills: ['flask'],
   },
+  { label: c('Design gráfico', 'Graphic design'), href: '/artwork?filter=design', skills: ['canva'] },
   { label: c('Estúdio de arte', 'Art studio'), href: '/artwork', skills: ['drawing', 'character'] },
   { label: c('Minha história', 'My story'), href: '/#about', skills: ['digital'] },
 ]

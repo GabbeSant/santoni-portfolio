@@ -58,7 +58,7 @@ test('competências visíveis, ícones locais e filtros que cobrem a grade intei
   const controls = page.locator('.skill-filters')
   const grid = page.locator('.skill-grid')
   const skills = grid.locator('button')
-  await expect(skills).toHaveCount(30)
+  await expect(skills).toHaveCount(32)
   const initial = await skills.allTextContents()
   for (const name of ['React', 'Java', 'Python', 'Docker', 'AWS']) {
     await expect(grid.getByRole('button', { name, exact: true })).toBeVisible()
@@ -87,6 +87,12 @@ test('competências visíveis, ícones locais e filtros que cobrem a grade intei
     await expect(controls.locator('[aria-pressed=true]')).toHaveCount(1)
     await expect(grid).toContainText(sample)
     await expect(grid.locator('[aria-pressed=true]')).toHaveCount(1)
+    if (name === 'Dados' || name === 'Criatividade') {
+      const tool = name === 'Dados' ? 'Microsoft Excel' : 'Canva'
+      await grid.getByRole('button', { name: tool, exact: true }).click()
+      await expect(page.locator('.skill-detail h3')).toHaveText(tool)
+      if (tool === 'Canva') await expect(page.locator('.skill-detail a')).toHaveAttribute('href', '/artwork?filter=design')
+    }
     combined.push(...await skills.allTextContents())
   }
   expect(combined.sort()).toEqual([...initial].sort())
