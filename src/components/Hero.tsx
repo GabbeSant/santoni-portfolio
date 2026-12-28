@@ -99,7 +99,7 @@ export function Hero() {
     observer.observe(element)
     return () => observer.disconnect()
   }, [])
-  const { t } = useLocale()
+  const { t, say } = useLocale()
   return (
     <section id="home" className="cover" aria-label={t('home')}>
       <div className="poster" ref={poster}>
@@ -122,6 +122,10 @@ export function Hero() {
               <i className="slashes" aria-hidden="true" />
               {t('role')}
             </p>
+            <Link className="available" to="/#contact">
+              {say('Disponível para estágio, vagas júnior e freelance', 'Open to internships, junior roles and freelance work')}
+              <Icon name="diagonal" size={14} />
+            </Link>
             <div className="actions">
               <Link to="/#projects" className="btn primary">
                 {t('view')} <Icon name="downRight" />

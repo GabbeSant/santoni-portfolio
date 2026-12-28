@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { profile } from '../data/profile'
 import { useLocale } from '../i18n'
 import { Brand, External, Icon, SectionTag, Spark } from './Graphics'
@@ -61,12 +61,13 @@ export function Contact() {
               GitHub
               <Icon name="diagonal" size={18} />
             </External>
-            {profile.email && (
-              <a href={'mailto:' + profile.email} className="text-link">
-                {profile.email}
-              </a>
+            {profile.resume && (
+              <External href={profile.resume} className="text-link">
+                {t('resume')} <Icon name="diagonal" size={18} />
+              </External>
             )}
           </div>
+          {profile.email && <Email />}
         </div>
         <Mascot />
       </div>
@@ -80,5 +81,36 @@ export function Contact() {
         </div>
       </div>
     </footer>
+  )
+}
+
+function Email() {
+  const { say } = useLocale()
+  const [status, setStatus] = useState<'copied' | 'failed' | null>(null)
+  useEffect(() => {
+    if (!status) return
+    const timer = setTimeout(() => setStatus(null), 4000)
+    return () => clearTimeout(timer)
+  }, [status])
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(profile.email)
+      setStatus('copied')
+    } catch {
+      setStatus('failed')
+    }
+  }
+  return (
+    <div className="email actions">
+      <a className="text-link" href={'mailto:' + profile.email}>{profile.email}</a>
+      <button className="text-link" onClick={copy}>
+        <Icon name="copy" size={18} />{say('Copiar e-mail', 'Copy email')}
+      </button>
+      <span role="status">
+        {status === 'copied' && say('E-mail copiado!', 'Email copied!')}
+        {status === 'failed' && say('Selecione o endereço e copie manualmente.', 'Select the address and copy it manually.')}
+      </span>
+    </div>
   )
 }

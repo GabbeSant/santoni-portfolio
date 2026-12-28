@@ -1,10 +1,12 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { useLocale } from '../i18n'
 import { illustration, visual } from '../data/art'
-import { projects, type Project } from '../data/projects'
-import { Icon, SectionTag } from '../components/Graphics'
-import { CaseLinks, ProjectArt, Tech } from '../components/Projects'
+import { projects, repository, type Project } from '../data/projects'
+import { External, Icon, SectionTag } from '../components/Graphics'
+import { ProjectArt } from '../components/ProjectArt'
+import { CaseLinks } from '../components/Projects'
+import { Tech } from '../components/Tech'
 import { Lightbox, type Slide } from '../components/Gallery'
 
 function Evidence({ slug }: { slug: Project['slug'] }) {
@@ -178,10 +180,11 @@ function Pipeline() {
 
 export function Case({ project }: { project: Project }) {
   const { t, lang, say } = useLocale()
+  const { state } = useLocation()
   const next = projects[(projects.indexOf(project) + 1) % projects.length]
   return (
     <article className={'case-page wrapper feature-' + project.slug}>
-      <Link to="/projects" className="text-link">
+      <Link to={'/projects' + (state?.catalog ?? '')} className="text-link">
         <Icon name="left" size={18} />
         {t('archiveLink')}
       </Link>
@@ -190,7 +193,7 @@ export function Case({ project }: { project: Project }) {
           <SectionTag no={project.number}>{project.category[lang]}</SectionTag>
           <h1 className="display">{project.name}</h1>
           <p>{project.description[lang]}</p>
-          <Tech project={project} all />
+          <Tech stack={project.stack} />
           <CaseLinks project={project} detail />
         </div>
         <figure>
@@ -226,6 +229,11 @@ export function Case({ project }: { project: Project }) {
         <section>
           <h2>{say('Arquitetura', 'Architecture')}</h2>
           <p>{project.architecture[lang]}</p>
+          {project.firstPhase && (
+            <External className="text-link" href={repository(project.firstPhase.repo)}>
+              {say('Primeira API em Python', 'First Python API')} <Icon name="diagonal" size={16} />
+            </External>
+          )}
         </section>
         <section>
           <h2>{say('Processo e decisões', 'Process and decisions')}</h2>
@@ -240,7 +248,7 @@ export function Case({ project }: { project: Project }) {
           <p>{project.lesson[lang]}</p>
         </section>
       </div>
-      <Link className="next-project" to={'/projects/' + next.slug}>
+      <Link className="next-project" to={'/projects/' + next.slug} state={state}>
         <span className="micro">
           {t('next')} / {next.number}
         </span>

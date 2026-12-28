@@ -1,15 +1,33 @@
 import { copy as c, profile, type Copy } from './profile'
+import { categories, type SkillId, type TechnologyId } from './technologies'
 
-export type Project = {
-  slug: 'aura' | 'hemec' | 'cafeserra'
+export const areas = {
+  frontend: categories.frontend,
+  backend: categories.backend,
+  fullstack: c('Full stack', 'Full stack'),
+  devops: categories.devops,
+  automation: categories.automation,
+  education: c('Educação e IoT', 'Education & IoT'),
+  logic: c('Lógica', 'Logic'),
+}
+export type Area = keyof typeof areas
+type Work = {
+  slug: string
   name: string
-  number: string
   category: Copy
-  repo: string
-  preview?: string
+  areas: Area[]
   description: Copy
   role: Copy
-  stack: string[]
+  stack: TechnologyId[]
+  preview?: string
+}
+
+export type Project = Work & {
+  kind: 'case'
+  slug: 'aura' | 'hemec' | 'cafeserra'
+  number: string
+  repo: string
+  firstPhase?: { repo: string; stack: TechnologyId[] }
   problem: Copy
   solution: Copy
   architecture: Copy
@@ -18,12 +36,21 @@ export type Project = {
   lesson: Copy
 }
 
+export type ArchiveProject = Work & {
+  kind: 'archive'
+  repo?: string
+  cover: { file: string; alt: Copy }
+  detail: Copy
+}
+
 export const projects: Project[] = [
   {
+    kind: 'case',
     slug: 'aura',
     number: '01',
     name: 'AURA',
-    category: c('Educação e IoT', 'Education & IoT'),
+    category: areas.education,
+    areas: ['education'],
     repo: 'aura-project',
     description: c(
       'Uma carta de papel, um leitor e nove jogos educativos. No meu TCC do curso técnico, cada personagem apresenta um jeito diferente de aprender.',
@@ -33,7 +60,7 @@ export const projects: Project[] = [
       'Planejei a identidade visual e desenhei a Nocti, a coruja do projeto. A modelagem 3D teve apoio de IA.',
       'I planned the visual identity and designed Nocti, the project’s owl. AI assisted with the 3D modeling.',
     ),
-    stack: ['React Native', 'Expo', 'Node.js', 'Express', 'ESP32', 'RFID'],
+    stack: ['native', 'expo', 'node', 'express', 'esp32', 'rfid', 'drawing', 'character', 'identity'],
     problem: c(
       'Como levar a criança de uma carta que ela segura na mão até uma atividade no celular? A equipe queria trabalhar atenção, memória e coordenação sem abrir mão do objeto físico.',
       'How do you connect a card in a child’s hand to an activity on a phone? Our team wanted to work on attention, memory and coordination while keeping the physical card in play.',
@@ -60,11 +87,14 @@ export const projects: Project[] = [
     ),
   },
   {
+    kind: 'case',
     slug: 'hemec',
     number: '02',
     name: 'HEMEC',
     category: c('Manutenção hospitalar', 'Hospital maintenance'),
+    areas: ['frontend', 'backend', 'fullstack', 'devops'],
     repo: 'HEMEC',
+    firstPhase: { repo: 'Hemc_Backend', stack: ['python', 'fastapi', 'sqlite'] },
     preview: 'https://hemec.vercel.app/',
     description: c(
       'Da primeira falha ao último reparo. Um projeto integrador da graduação para acompanhar o histórico de manutenção de cada equipamento hospitalar.',
@@ -74,7 +104,7 @@ export const projects: Project[] = [
       'Trabalhei na interface React, na integração dos chamados com a API e na preparação da demonstração com Docker e GitHub Actions.',
       'I worked on the React interface, connected service requests to the API and helped package the demo with Docker and GitHub Actions.',
     ),
-    stack: ['React', 'Java', 'Spring Boot', 'JPA', 'H2', 'Docker', 'GitHub Actions'],
+    stack: ['react', 'java', 'springboot', 'jpa', 'h2', 'docker', 'githubactions', 'javascript', 'sql', 'git', 'vite', 'playwright'],
     problem: c(
       'Um equipamento apresenta uma falha pela segunda vez. Para entender o que aconteceu antes, a equipe precisa cruzar o cadastro, o chamado original e as anotações do técnico.',
       'A piece of equipment fails for a second time. To find out what happened before, the team needs the asset record, the original request and the technician’s notes.',
@@ -101,10 +131,12 @@ export const projects: Project[] = [
     ),
   },
   {
+    kind: 'case',
     slug: 'cafeserra',
     number: '03',
     name: 'CaféSerra',
     category: c('Nuvem e DevOps', 'Cloud & DevOps'),
+    areas: ['devops'],
     repo: 'cafeserra-devops-g1',
     description: c(
       'Como publicar uma mudança no site de uma cooperativa fictícia de café? Neste trabalho em dupla, separamos a homologação da produção na AWS.',
@@ -114,7 +146,7 @@ export const projects: Project[] = [
       'Contribuí com a imagem Docker, a automação no GitHub Actions e os testes que identificam o ambiente de destino.',
       'I contributed to the Docker image, the GitHub Actions workflow and the tests that identify the target environment.',
     ),
-    stack: ['AWS EC2', 'Docker', 'GitHub Actions', 'Nginx', 'Docker Hub'],
+    stack: ['aws', 'docker', 'githubactions', 'nginx', 'hub', 'git'],
     problem: c(
       'A mesma página estática precisava passar por testes e chegar a dois ambientes diferentes. Só conferir se a página abria deixava uma dúvida importante. Qual versão estava respondendo?',
       'The same static page needed to pass tests and reach two different environments. A working page left one important question unanswered. Which version was responding?',
@@ -142,52 +174,154 @@ export const projects: Project[] = [
   },
 ]
 
-export const archive = [
-  [
-    'Web Development Labs',
-    'web-development-labs-DevWeb',
-    'HTML / CSS / JS',
-    c(
-      'Exercícios de aula e um catálogo com busca, filtros e versões originais.',
-      'Class exercises and a searchable catalog with filters and original versions.',
+export const archive: ArchiveProject[] = [
+  {
+    kind: 'archive',
+    slug: 'labs',
+    name: 'Web Development Labs',
+    category: c('Front-end · Aulas', 'Front-end · Classwork'),
+    areas: ['frontend'],
+    repo: 'web-development-labs-DevWeb',
+    stack: ['html5', 'css3', 'javascript'],
+    cover: {
+      file: 'labs',
+      alt: c('Catálogo Web Development Labs no computador e no celular.', 'Web Development Labs catalog on desktop and mobile.'),
+    },
+    description: c(
+      'Das primeiras páginas aos formulários interativos. Um catálogo reúne 22 exercícios de desenvolvimento web.',
+      'From my first pages to interactive forms. A catalog brings together 22 web development exercises.',
     ),
-  ],
-  [
-    'Python',
-    'Lista-de-Exercicios-python',
-    'Python / Jupyter',
-    c(
-      'Da média calculada com laços à simulação de uma conta bancária.',
-      'From averaging numbers in a loop to a simulated bank account.',
+    detail: c(
+      'A busca e os filtros ajudam a comparar atividades. Dá para abrir os arquivos originais e acompanhar como a estrutura em HTML ganhou estilos e interações.',
+      'Search and filters make it easy to compare assignments. The original files show how HTML pages evolved through styling and interaction.',
     ),
-  ],
-  [
-    'ETEGAMES',
-    'ETEGAMES-PROJETO-Backend',
-    'Java / Spring Boot',
-    c(
-      'API didática de uma loja de jogos com carteira e compras simuladas.',
-      'An educational game store API with a wallet and simulated purchases.',
+    role: c(
+      'Escrevi os exercícios em aula. Depois, com apoio de IA, organizei o catálogo e revisei 12 atividades, preservando as versões originais.',
+      'I wrote the exercises in class. Later I used AI to help organize the catalog and revise 12 activities while preserving the originals.',
     ),
-  ],
-  [
-    'RonaldoV4',
-    '',
-    'CLP / Rockwell',
-    c(
-      'Lógica de automação industrial para sequenciar e classificar peças com CLP Rockwell.',
-      'Industrial automation logic for sequencing and sorting parts with a Rockwell PLC.',
+  },
+  {
+    kind: 'archive',
+    slug: 'python',
+    name: 'Python',
+    category: c('Lógica · Exercícios', 'Logic · Exercises'),
+    areas: ['logic'],
+    repo: 'Lista-de-Exercicios-python',
+    stack: ['python', 'jupyter'],
+    cover: {
+      file: 'python',
+      alt: c('Exemplo de média. Os valores 2, 4, 6 e 8 resultam em 5.', 'Mean of a sample. The values 2, 4, 6 and 8 average out to 5.'),
+    },
+    description: c(
+      'Vinte notebooks do primeiro semestre, do cálculo de médias a uma conta bancária simulada.',
+      'Twenty first-semester notebooks, from calculating averages to simulating a bank account.',
     ),
-  ],
-  [
-    'SMART 4.0',
-    'smart40-expedicao-oee',
-    'TypeScript / Node-RED',
-    c(
-      'Trabalho coletivo sobre expedição de peças e indicadores de eficiência industrial. Minha participação foi pontual.',
-      'A group assignment on dispatching parts and monitoring industrial efficiency. My role was limited.',
+    detail: c(
+      'Um exercício pede a média de uma sequência. Dá para acumular os valores em um laço ou combinar sum e len. Em outro, o saldo em memória muda a cada depósito ou saque.',
+      'One exercise asks for the mean of a sequence. A loop can add the values, or sum and len can do the work together. In another, deposits and withdrawals update a balance in memory.',
     ),
-  ],
-] as const
+    role: c(
+      'Resolvi os exercícios em Python e usei as células dos notebooks para acompanhar as entradas e conferir os resultados.',
+      'I solved the exercises in Python and used notebook cells to follow the inputs and check the results.',
+    ),
+  },
+  {
+    kind: 'archive',
+    slug: 'etegames',
+    name: 'ETEGAMES',
+    category: c('Back-end · API', 'Back-end · API'),
+    areas: ['backend'],
+    repo: 'ETEGAMES-PROJETO-Backend',
+    stack: ['java', 'springboot', 'h2', 'jpa', 'junit5', 'githubactions'],
+    cover: {
+      file: 'etegames',
+      alt: c('Diagrama da compra na API, da carteira à biblioteca de jogos.', 'Diagram of a purchase through the API, from wallet to game library.'),
+    },
+    description: c(
+      'Uma loja de jogos em forma de API. Cada compra precisa validar o saldo e a biblioteca do jogador.',
+      'A game store API. Each purchase needs to check the player’s balance and game library.',
+    ),
+    detail: c(
+      'Com R$ 100 na carteira, uma compra de R$ 59,90 deixa R$ 40,10 e adiciona o jogo à biblioteca. Esse é um cenário de teste do serviço. A capa ilustra a lógica da API.',
+      'With R$100 in the wallet, a R$59.90 purchase leaves R$40.10 and adds the game to the library. This is a service test scenario. The cover illustrates the API logic.',
+    ),
+    role: c(
+      'Trabalhei na carteira, nas compras e nos testes automatizados. Os testes também verificam se o serviço recusa uma compra duplicada ou sem saldo suficiente.',
+      'I worked on the wallet, purchases and automated tests. The tests also verify that the service rejects duplicate purchases and insufficient funds.',
+    ),
+  },
+  {
+    kind: 'archive',
+    slug: 'ronaldo',
+    name: 'RonaldoV4',
+    category: c('Automação · Laboratório', 'Automation · Lab'),
+    areas: ['automation'],
+    stack: ['plc', 'rockwell', 'st', 'industrial'],
+    cover: {
+      file: 'ronaldo',
+      alt: c('Esquema conceitual da esteira com sensores e separação de peças.', 'Conceptual conveyor diagram with sensors and part sorting.'),
+    },
+    description: c(
+      'Uma estação de laboratório identifica materiais e encaminha cada peça para a saída correspondente.',
+      'A lab station identifies materials and routes each part to its destination.',
+    ),
+    detail: c(
+      'A leitura dos sensores determina o próximo passo da sequência. O controlador aciona os atuadores para separar os materiais. A ilustração mostra o princípio de funcionamento.',
+      'Sensor readings determine the next step in the sequence. The controller drives the actuators to sort materials. The illustration shows the underlying principle.',
+    ),
+    role: c(
+      'Programei o sequenciamento e a classificação em Texto Estruturado para um CLP Rockwell durante as atividades de laboratório.',
+      'I programmed the sequencing and sorting logic in Structured Text for a Rockwell PLC during lab sessions.',
+    ),
+  },
+  {
+    kind: 'archive',
+    slug: 'smart',
+    name: 'SMART 4.0',
+    category: c('Automação · Equipe', 'Automation · Team'),
+    areas: ['automation'],
+    repo: 'smart40-expedicao-oee',
+    preview: 'https://smart40-expedicao.vercel.app/',
+    stack: ['nodered', 'typescript', 'react', 'industrial', 'plc', 'vite'],
+    cover: {
+      file: 'smart',
+      alt: c('Painel de expedição e OEE com dados sintéticos de teste.', 'Dispatch and OEE dashboard with synthetic test data.'),
+    },
+    description: c(
+      'Projeto coletivo de expedição industrial e indicadores de eficiência. Minha participação foi pontual.',
+      'A team project on industrial dispatch and efficiency metrics. My involvement was limited.',
+    ),
+    detail: c(
+      'A equipe reuniu eventos da expedição e indicadores de eficiência dos equipamentos (OEE) em um painel. A captura real mostra uma reprodução com dados de teste.',
+      'The team brought dispatch events and overall equipment effectiveness (OEE) together in a dashboard. The screenshot shows a replay using test data.',
+    ),
+    role: c(
+      'Acompanhei parte do trabalho de integração. As tecnologias listadas descrevem a solução do grupo.',
+      'I followed part of the integration work. The technologies listed describe the team’s solution.',
+    ),
+  },
+]
 
 export const repository = (slug: string) => profile.github + '/' + slug
+export type WorkItem = Project | ArchiveProject
+export const catalog: WorkItem[] = [...projects, ...archive]
+export const allTechnologies = (work: WorkItem) =>
+  work.kind === 'case' && work.firstPhase ? [...work.stack, ...work.firstPhase.stack] : work.stack
+export const relatedProjects = (id: SkillId) =>
+  catalog.filter((work) => allTechnologies(work).includes(id))
+
+// Referências complementares ficam fora dos oito trabalhos do catálogo.
+export const references: { label: Copy; href: string; skills: SkillId[] }[] = [
+  {
+    label: c('Santoni · com IA', 'Santoni · AI-assisted'),
+    href: repository('santoni-portfolio'),
+    skills: ['react', 'typescript', 'html5', 'css3', 'threejs', 'gsap', 'vite', 'playwright', 'git'],
+  },
+  {
+    label: c('OFX · referência', 'OFX · reference'),
+    href: repository('OFX-Dashboard') + '/blob/main/Teste_Importacao_OFX/app.py',
+    skills: ['flask'],
+  },
+  { label: c('Estúdio de arte', 'Art studio'), href: '/artwork', skills: ['drawing', 'character'] },
+  { label: c('Minha história', 'My story'), href: '/#about', skills: ['digital'] },
+]

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <defs>
+    <linearGradient id="blue" x2=".75" y2="1">
+      <stop stop-color="#091735"/>
+      <stop offset=".62" stop-color="#163d99"/>
+      <stop offset="1" stop-color="#361383"/>
+    </linearGradient>
+    <linearGradient id="bar" x2=".5" y2="1">
+      <stop stop-color="#188eff"/>
+      <stop offset=".6" stop-color="#235ddc"/>
+      <stop offset="1" stop-color="#3432be"/>
+    </linearGradient>
+    <linearGradient id="gold" x1=".25" y1=".1" x2=".75" y2="1">
+      <stop stop-color="#fffda1"/>
+      <stop offset=".45" stop-color="#ffde27"/>
+      <stop offset="1" stop-color="#fea428"/>
+    </linearGradient>
+    <pattern id="blocks" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path fill="#9beaff" d="M0 0h3v3H0z"/>
+    </pattern>
+    <pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path fill="#18143c" d="M0 0h3v12H0z"/>
+    </pattern>
+    <pattern id="steps" width="127" height="36" patternUnits="userSpaceOnUse" x="105" y="439">
+      <path d="M127 0H0V36" fill="none" stroke="#9beaff" stroke-width="2"/>
+    </pattern>
+    <pattern id="notches" width="16" height="20" patternUnits="userSpaceOnUse">
+      <path d="M4 0V12" stroke="#d3ebff" stroke-width="3"/>
+    </pattern>
+    <path id="top" d="M0 0 26-17H112L86 0Z" fill="#85fff9"/>
+    <path id="spark" d="M0-36Q1-1 30 0Q1 1 0 36Q-1 1-30 0Q-1-1 0-36"/>
+    <g id="cross" stroke="#fff" stroke-width="4"><path d="M-10 0H10M0-10V10"/></g>
+  </defs>
+  <path fill="url(#blue)" d="M0 0H960V540H0z"/>
+  <path fill="url(#blocks)" opacity=".55" d="M0 0H960V540H0z"/>
+  <path fill="#20218c" d="M-1 487 614 0H744L139 540H0z"/>
+  <path fill="#0b1a55" d="M0 456 601 0H563L0 321zM240 540 763 0H960V540Z"/>
+  <path fill="#fdc324" d="M886 0H960V540H573Z"/>
+  <path fill="#ff9534" d="M960 155 603 540H960z"/>
+  <path fill="url(#hatch)" opacity=".35" d="M960 307 681 540H960zM902 0H960V31L708 278Z"/>
+  <path fill="#fbe055" d="M525 540 845 0H868L550 540z"/>
+  <path d="M82 433H585M81 90V434" stroke="#69bbff" fill="none" stroke-width="2"/>
+  <path fill="url(#steps)" d="M81 110H602V439H81Z" opacity=".32"/>
+  <path d="M112 427H632L598 455H78Z" fill="#030c31"/>
+  <path d="M60 431H79M60 359H79M60 287H79M60 215H79M60 143H79" stroke="#a0eeff" stroke-width="3"/>
+  <g transform="translate(0 431)">
+    <g transform="translate(105 0)">
+      <path d="M0 0V-72H86V0Z" fill="url(#bar)"/>
+      <path d="M86 0V-72L112-89V-17Z" fill="#172080"/>
+      <use href="#top" y="-72"/>
+    </g>
+    <g transform="translate(232 0)">
+      <path d="M0 0V-144H86V0Z" fill="url(#bar)"/>
+      <path d="M86 0V-144L112-161V-17Z" fill="#172080"/>
+      <use href="#top" y="-144"/>
+    </g>
+    <g transform="translate(359 0)">
+      <path d="M0 0V-216H86V0Z" fill="url(#bar)"/>
+      <path d="M86 0V-216L112-233V-17Z" fill="#172080"/>
+      <use href="#top" y="-216"/>
+    </g>
+    <g transform="translate(486 0)">
+      <path d="M0 0V-288H86V0Z" fill="url(#bar)"/>
+      <path d="M86 0V-288L112-305V-17Z" fill="#172080"/>
+      <use href="#top" y="-288"/>
+    </g>
+    <path d="M105 0V-72H191V0 M232 0V-144H318V0 M359 0V-216H445V0 M486 0V-288H572V0" stroke="#88eaff" stroke-width="2" fill="none"/>
+    <g font-family="Anton, sans-serif" font-size="54" fill="#fff" text-anchor="middle">
+      <text x="148" y="-13">2</text><text x="275" y="-13">4</text>
+      <text x="402" y="-13">6</text><text x="529" y="-13">8</text>
+    </g>
+  </g>
+  <path d="M66 251H687" stroke="#121b59" stroke-width="12" opacity=".5"/>
+  <path d="M66 251H688" stroke="#ffec53" stroke-width="7" stroke-dasharray="24 10"/>
+  <g transform="translate(765 251) rotate(-8)">
+    <circle r="143" fill="#130c36"/>
+    <circle r="137" fill="#263290" stroke="#9dcdff" stroke-width="2"/>
+    <circle r="128" fill="none" stroke="#96e3ff" stroke-dasharray="3.5 12" stroke-width="8"/>
+    <circle cy="10" r="113" fill="#e67b28"/>
+    <circle r="113" fill="url(#gold)" stroke="#fff895" stroke-width="4"/>
+    <circle r="96" fill="none" stroke="#d47616" stroke-width="2"/>
+    <path d="M-95 1A95 95 0 0 1 47-82" fill="none" stroke="#fff9b2" stroke-width="6"/>
+    <text font-family="Anton, sans-serif" font-size="113" fill="#0a1749" letter-spacing="-3" text-anchor="middle" y="45">5.0</text>
+    <use href="#spark" x="84" y="-86" fill="#fff"/>
+  </g>
+  <path d="M607 211 646 251 607 291H581L619 251 581 211Z" fill="#fff465" stroke="#14246c" stroke-width="3"/>
+  <g transform="translate(62 54) skewX(-7)">
+    <rect width="368" height="60" fill="#0a1242" stroke="#74b7fe" stroke-width="2"/>
+    <path d="M0 0H64V60H0Z" fill="#ffd933"/>
+    <path d="m19 20 11 10-11 10M33 41H48" stroke="#171841" stroke-width="4" fill="none"/>
+    <text x="79" y="38" font-family="Consolas, monospace" font-weight="bold" font-size="25" fill="#a8f7ff">sum(num) / len(num)</text>
+  </g>
+  <path fill="url(#notches)" opacity=".68" d="M81 460H568V475H81Z"/>
+  <use href="#spark" x="210" y="195" fill="#fff"/>
+  <use href="#cross" x="620" y="66"/>
+  <use href="#cross" x="892" y="439"/>
+</svg>

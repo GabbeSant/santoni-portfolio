@@ -1,86 +1,10 @@
 import { Link } from 'react-router'
-import { archive, projects, repository, type Project } from '../data/projects'
-import { visual } from '../data/art'
+import { Archive } from './ProjectCard'
+import { Tech } from './Tech'
+import { projects, repository, type Project } from '../data/projects'
+import { ProjectArt } from './ProjectArt'
 import { useLocale } from '../i18n'
-import { External, Icon, SectionTag, Spark } from './Graphics'
-
-export function ProjectArt({
-  project,
-  eager = false,
-  groupPortrait = false,
-}: {
-  project: Project
-  eager?: boolean
-  groupPortrait?: boolean
-}) {
-  const { say, t } = useLocale()
-  const loading = eager ? 'eager' : 'lazy'
-  return (
-    <div className={'project-art ' + project.slug}>
-      {project.slug === 'aura' && (
-        <>
-          <Spark />
-          <Spark />
-          <Spark />
-          <img
-            src={visual(groupPortrait ? 'friends-940' : 'nocti-620')}
-            className={groupPortrait ? 'group-portrait' : undefined}
-            width={groupPortrait ? 940 : 620}
-            height={groupPortrait ? 940 : 915}
-            loading={loading}
-            alt={
-              groupPortrait
-                ? say('Nocti, Mobi e Luno', 'Nocti, Mobi and Luno')
-                : say(
-                    'Nocti, a coruja roxa com óculos e capa azul do AURA.',
-                    'Nocti, AURA’s purple owl with glasses and a blue cape.',
-                  )
-            }
-          />
-        </>
-      )}
-      {project.slug === 'hemec' && (
-        <img
-          width="1366"
-          height="850"
-          loading={loading}
-          src={visual('dashboard-1366')}
-          srcSet={visual('dashboard-780') + ' 780w, ' + visual('dashboard-1366') + ' 1366w'}
-          sizes="(max-width: 760px) 88vw, 47vw"
-          alt={say(
-            'Painel do HEMEC com indicadores de manutenção e ordens recentes.',
-            'HEMEC dashboard showing maintenance indicators and recent work orders.',
-          )}
-        />
-      )}
-      {project.slug === 'cafeserra' && (
-        <img
-          width="1440"
-          height="960"
-          loading={loading}
-          src={visual('coffee-1440')}
-          srcSet={visual('coffee-720') + ' 720w, ' + visual('coffee-1440') + ' 1440w'}
-          sizes="(max-width: 760px) 95vw, 50vw"
-          alt={
-            say('Uma xícara de café entre montanhas. ', 'A coffee cup framed by mountains. ') +
-            t('artNote')
-          }
-        />
-      )}
-    </div>
-  )
-}
-
-export function Tech({ project, all = false }: { project: Project; all?: boolean }) {
-  const { t } = useLocale()
-  return (
-    <ul className="tech" aria-label={t('stack')}>
-      {(all ? project.stack : project.stack.slice(0, 3)).map((name) => (
-        <li key={name}>{name}</li>
-      ))}
-    </ul>
-  )
-}
+import { External, Icon, SectionTag } from './Graphics'
 
 export function CaseLinks({ project, detail = false }: { project: Project; detail?: boolean }) {
   const { t } = useLocale()
@@ -105,22 +29,21 @@ export function CaseLinks({ project, detail = false }: { project: Project; detai
   )
 }
 
-export function Projects({ standalone = false }: { standalone?: boolean }) {
-  const { lang, t, say } = useLocale()
-  const Heading = standalone ? 'h1' : 'h2'
+export function Projects() {
+  const { lang, t } = useLocale()
   return (
     <section className="work wrapper section" id="projects">
       <SectionTag no="01">{t('selected')}</SectionTag>
       <div className="work-header">
-        <Heading className="display" data-reveal>
+        <h2 className="display" data-reveal>
           {t('projects')}
           <em>.</em>
-        </Heading>
+        </h2>
         <a className="text-link" href="#archive">
           {t('more')} <Icon name="down" size={19} />
         </a>
       </div>
-      {projects.map((p, i) => (
+      {projects.map((p) => (
         <article className={'feature feature-' + p.slug} key={p.slug}>
           <Link
             to={'/projects/' + p.slug}
@@ -128,7 +51,7 @@ export function Projects({ standalone = false }: { standalone?: boolean }) {
             aria-label={t('case') + ' ' + p.name}
             data-reveal
           >
-            <ProjectArt project={p} eager={standalone && !i} />
+            <ProjectArt project={p} />
             <span className="media-arrow">
               <Icon name="diagonal" />
             </span>
@@ -138,7 +61,7 @@ export function Projects({ standalone = false }: { standalone?: boolean }) {
               <b>{p.number} /</b> {p.category[lang]}
             </div>
             <h3 className="display">{p.name}</h3>
-            <Tech project={p} />
+            <Tech stack={p.stack.slice(0, 3)} />
             <p>{p.description[lang]}</p>
             <p className="credit">
               <strong>{t('myRole')}</strong> {p.role[lang]}
@@ -147,30 +70,7 @@ export function Projects({ standalone = false }: { standalone?: boolean }) {
           </div>
         </article>
       ))}
-      <div className="archive" id="archive">
-        <div className="archive-head">
-          <h3 className="subhead">{t('more')}</h3>
-          {!standalone && (
-            <Link className="text-link" to="/projects">
-              {t('archiveLink')} <Icon name="diagonal" size={17} />
-            </Link>
-          )}
-        </div>
-        {archive.map(([title, repo, stack, description]) => (
-          <div className="archive-entry" key={title}>
-            <h4>{title}</h4>
-            <span>{stack}</span>
-            <p>{description[lang]}</p>
-            {repo ? (
-              <External className="text-link" href={repository(repo)}>
-                GitHub <Icon name="diagonal" size={17} />
-              </External>
-            ) : (
-              <small>{say('Estudo em laboratório', 'Lab exercise')}</small>
-            )}
-          </div>
-        ))}
-      </div>
+      <Archive />
     </section>
   )
 }

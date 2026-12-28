@@ -33,8 +33,8 @@ export function metadata(path: string, lang: Language) {
         : 'Desenhos e estudos de personagem de Gabriel Santoni, incluindo a coruja do AURA.'
       : path === '/projects'
         ? en
-          ? 'AURA, HEMEC, CaféSerra and more software projects by Gabriel Santoni.'
-          : 'AURA, HEMEC, CaféSerra e outros projetos de software de Gabriel Santoni.'
+          ? 'Explore Gabriel Santoni’s projects by technology, from React and Java to industrial automation. Read the AURA, HEMEC and CaféSerra case studies.'
+          : 'Explore os projetos de Gabriel Santoni por tecnologia, de React e Java à automação industrial. Leia os estudos de AURA, HEMEC e CaféSerra.'
         : is404
           ? en
             ? 'Page not found.'

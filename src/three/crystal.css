@@ -1,0 +1,44 @@
+/* A luz e a órbita ultrapassam a caixa do botão. Os filtros continuam clicáveis. */
+.crystal::before,
+.crystal .orbit {
+  pointer-events: none;
+}
+
+/* A composição estática permanece legível sem WebGL e com movimento reduzido. */
+.crystal[data-technology] .flat-cube {
+  transform: none;
+  grid-template-columns: 1fr;
+  padding: 0;
+}
+.crystal[data-category='frontend'] { --hue: -32deg; }
+.crystal[data-category='backend'] { --hue: 10deg; }
+.crystal[data-category='data'] { --hue: -50deg; }
+.crystal[data-category='devops'] { --hue: 145deg; }
+.crystal[data-category='automation'] { --hue: -20deg; }
+.crystal[data-category='creative'] { --hue: 45deg; }
+.crystal[data-technology] .flat-cube i {
+  position: absolute;
+  width: 82%;
+  filter: hue-rotate(var(--hue, 0deg));
+}
+.crystal[data-technology][data-split='true'] .flat-cube i {
+  width: 18%;
+  transform: rotate(var(--angle)) translateY(-205%) rotate(calc(-1 * var(--angle)));
+}
+.crystal[data-technology] i:nth-child(1) { --angle: -16deg; }
+.crystal[data-technology] i:nth-child(2) { --angle: 35deg; }
+.crystal[data-technology] i:nth-child(3) { --angle: 87deg; }
+.crystal[data-technology] i:nth-child(4) { --angle: 138deg; }
+.crystal[data-technology] i:nth-child(5) { --angle: 190deg; }
+.crystal[data-technology] i:nth-child(6) { --angle: 241deg; }
+.crystal[data-technology] i:nth-child(7) { --angle: 293deg; }
+.crystal[data-technology][data-split='true'] .flat-cube i:last-of-type {
+  width: 48%;
+  transform: none;
+}
+.crystal[data-technology] .flat-cube svg {
+  position: relative;
+  width: 24%;
+  color: white;
+  filter: drop-shadow(0 1px 3px #0b003a);
+}

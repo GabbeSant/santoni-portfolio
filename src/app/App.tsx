@@ -1,10 +1,12 @@
-import { useEffect, useLayoutEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, Route, Routes, useLocation, useNavigationType } from 'react-router'
 import { Header } from '../components/Header'
 import { Contact, Mascot } from '../components/Contact'
 import { Icon } from '../components/Graphics'
 import { Hero } from '../components/Hero'
-import { Intro, Skills, Story } from '../components/About'
+import { Skills } from '../components/Skills'
+import { Catalog } from '../pages/Catalog'
+import { Intro, Story } from '../components/About'
 import { Projects } from '../components/Projects'
 import { Gallery } from '../components/Gallery'
 import { Case } from '../pages/Case'
@@ -66,7 +68,13 @@ export function App() {
   useEffect(() => {
     updateMetadata(path, lang)
   }, [path, lang])
+  const previous = useRef(location)
   useLayoutEffect(() => {
+    const from = previous.current
+    previous.current = location
+    // Filtrar na mesma página não deve deslocar a tela nem tirar o foco da busca.
+    if (path === '/projects' && from.pathname === location.pathname &&
+        from.search !== location.search && !location.hash) return
     const target = document.getElementById(location.hash.slice(1)) ?? document.getElementById('content')
     if (!target || (action === 'POP' && !location.hash)) return
     target.tabIndex = -1
@@ -76,7 +84,7 @@ export function App() {
       !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
       document.documentElement.dataset.paused !== 'true'
     target.scrollIntoView({ behavior: smooth ? 'smooth' : 'instant', block: 'start' })
-  }, [location, action])
+  }, [location, action, path])
 
   return (
     <>
@@ -84,7 +92,7 @@ export function App() {
       <main id="content" tabIndex={-1}>
         <Routes location={location}>
           <Route path="/" element={<Home />} />
-          <Route path="/projects" element={<Projects standalone />} />
+          <Route path="/projects" element={<Catalog />} />
           {projects.map((project) => (
             <Route
               key={project.slug}

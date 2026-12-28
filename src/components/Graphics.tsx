@@ -3,6 +3,10 @@ import type { ReactNode } from 'react'
 import { useLocale } from '../i18n'
 
 const paths = {
+  search: 'M17 10A7 7 0 1 1 3 10a7 7 0 1 1 14 0ZM15 15l6 6',
+  grid: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  list: 'M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13',
+  copy: 'M8 8h13v13H8zM16 4V3H3v13h1',
   diagonal: 'M5 19 19 5M5 5h14v14',
   downRight: 'M5 5l14 14M5 19h14V5',
   down: 'M12 2v19M4 13l8 8 8-8',
