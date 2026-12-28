@@ -1,6 +1,6 @@
-# Gabriel Santoni · Portfólio 0.2.0
+# Gabriel Santoni · Portfólio 0.3.1
 
-**Show Your Work** reúne tecnologias, evidências de uso e oito projetos. Comece pelo [relatório de entrega](docs/RELEASE_0.2.0.md), pelo [histórico de mudanças](CHANGELOG.md) ou pelo [guia de estudo](docs/STUDY_GUIDE.md).
+**Final Touches** reúne trajetória, arte, competências e oito projetos. Comece pelo [estado atual](docs/CURRENT_STATE.md), pelo [histórico de mudanças](CHANGELOG.md) ou pelo [guia de estudo](docs/STUDY_GUIDE.md).
 
 Site pessoal de Gabriel Santoni Espindola, desenvolvedor de software e estudante de Análise e Desenvolvimento de Sistemas em São Paulo. A capa usa o gesto da mão para apresentar um cubo interativo. O objeto volta em peças na seção de competências. As três matérias principais seguem a ordem AURA, HEMEC e CaféSerra.
 
@@ -42,13 +42,13 @@ Os testes usam Google Chrome instalado e sobem a prévia local se necessário. P
 ## O que explorar
 
 - `/` reúne capa, apresentação, projetos, competências, história, arte e contato. Clique no cubo ou use Enter. Clique no ouriço no final da página.
-- `/#skills` reúne 30 competências. Escolha uma categoria, use as setas na grade e siga os links da ficha. O cristal acompanha a escolha.
+- `/#skills` reúne 35 competências. Escolha uma categoria, use as setas na grade e siga os links da ficha. O cristal acompanha a escolha.
 - `/#archive` apresenta os cinco trabalhos adicionais. Abra os detalhes sem sair da página.
 - `/projects` filtra os oito trabalhos por área, tecnologia e texto. Experimente `/projects?tech=java&view=list`.
 - `/projects/aura` acompanha o desenho da Nocti até o protótipo e o aplicativo.
 - `/projects/hemec` mostra a evolução arquitetural e três telas reais da demonstração.
 - `/projects/cafeserra` permite percorrer o pipeline em dois ambientes. O diagrama é local e não inicia deploy.
-- `/artwork` exibe oito desenhos, filtros e ampliação com setas e Escape.
+- `/artwork` exibe 9 obras em produção e 14 no desenvolvimento com os arquivos privados presentes. A ampliação aceita setas e Escape. Os cinco estudos de 10 MINUTES. ficam restritos à revisão local.
 - `/404` mostra o estado de endereço desconhecido.
 
 A interface começa em português brasileiro e tema escuro. Idioma, tema e pausa são persistidos quando o navegador permite. Movimento reduzido e ausência de WebGL mantêm uma alternativa em SVG.
@@ -80,4 +80,4 @@ Também é possível usar um serviço estático como Render. Publique apenas `di
 
 Confira [conteúdo](docs/CONTENT_GUIDE.md), [origem e troca das artes](docs/ASSETS.md), [arquitetura](docs/ARCHITECTURE.md), [sistema visual](docs/DESIGN_SYSTEM.md), [Three.js](docs/THREE_JS.md), [animações](docs/ANIMATIONS.md) e [guia de estudo](docs/STUDY_GUIDE.md).
 
-O contato usa GitHub e LinkedIn. Para ativar os canais opcionais, defina `VITE_CONTACT_EMAIL` em `.env.local` e coloque o documento em `public/curriculo.pdf`. Cada opção funciona de forma independente. Reinicie o Vite ou refaça a build. Faltam e-mail profissional, currículo e domínio. As ilustrações provisórias de Gabriel, do ouriço e do café foram geradas por IA. Os oito desenhos da galeria são os materiais fornecidos pelo proprietário.
+O contato usa GitHub e LinkedIn. Para ativar os canais opcionais, defina `VITE_CONTACT_EMAIL` em `.env.local` e coloque o documento em `public/curriculo.pdf`. Cada opção funciona de forma independente. Reinicie o Vite ou refaça a build. Faltam e-mail profissional, currículo e domínio. As ilustrações provisórias de Gabriel, do ouriço e do café foram geradas por IA. Veja origens e créditos da galeria em [ASSETS](docs/ASSETS.md).

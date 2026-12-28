@@ -16,7 +16,7 @@ const tree = (
 )
 const path = location.pathname.replace(/\/$/, '') || '/'
 // O documento estático do catálogo representa a grade completa sem filtros.
-const customCatalog = path === '/projects' && location.search
+const customCatalog = (path === '/projects' || path === '/artwork') && location.search
 if (!customCatalog && root.dataset.page === path && document.documentElement.lang === 'pt-BR') {
   hydrateRoot(root, tree)
 } else {

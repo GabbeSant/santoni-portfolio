@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router'
-import { art, illustration } from '../data/art'
+import { Fragment, useEffect, useRef, useState } from 'react'
+import { Link, useSearchParams } from 'react-router'
+import { art, illustration, showStudies } from '../data/art'
 import { useLocale } from '../i18n'
 import { Icon, SectionTag } from './Graphics'
 
@@ -69,38 +69,42 @@ export function Lightbox({
 export function Gallery({ standalone = false }: { standalone?: boolean }) {
   const { t, lang, say } = useLocale()
   const [selected, setSelected] = useState<number | null>(null)
-  const [filter, setFilter] = useState(0)
+  const [params, setParams] = useSearchParams()
+  const labels = {
+    all: say('Todos', 'All'), traditional: say('Tradicional', 'Traditional'), digital: 'Digital',
+    ...(showStudies && { design: say('Design gráfico', 'Graphic design') }),
+    original: say('Autoral', 'Original'), fan: 'Fan art',
+  }
+  const requested = params.get('filter')
+  const filter = requested && Object.hasOwn(labels, requested) ? requested : 'all'
   const Heading = standalone ? 'h1' : 'h2'
   const slides = art
-    .map(([slug, name, caption], i) => ({
-      slug,
-      src: illustration(slug),
-      title: name,
-      caption: caption[lang],
-      type: i === 0 ? say('Personagem original', 'Original character') : 'Fan art',
+    .filter((item, i) => standalone
+      ? filter === 'all' || item.category === filter || item.kind === filter
+      : i < 4)
+    .map((item) => ({
+      ...item, src: illustration(item.slug), title: item.title[lang], caption: item.caption[lang],
     }))
-    .filter((item, i) =>
-      standalone ? filter === 0 || (filter === 1) === (item.slug === 'nocti') : i < 4,
-    )
   return (
     <section className="studio section" id="artwork">
       <div className="wrapper">
-        <SectionTag no="04">{say('Ilustração', 'Illustration')}</SectionTag>
+        <SectionTag no="04">{showStudies ? say('Ilustração e design', 'Illustration & design') : say('Ilustração', 'Illustration')}</SectionTag>
         <div className="studio-intro">
           <Heading className="display" data-reveal>
             {say('Estúdio', 'Art')} <em>{say('de arte', 'studio')}</em>
           </Heading>
           <p>
             {say(
-              'Antes das interfaces, vieram os personagens. Aqui estão meus desenhos, entre estudos de personagens que admiro e um esboço da Nocti.',
-              'Before interfaces came characters. These are my drawings, from studies of characters I admire to an early sketch of Nocti.',
+              'Uma coruja para a sala de aula da minha mãe, outra para o AURA. Aqui reuni meus personagens e desenhos de fã.',
+              'One owl for my mother’s classroom, another for AURA. Here are my original characters and fan art.',
             )}
           </p>
         </div>
         {standalone && (
           <div className="filters">
-            {[say('Tudo', 'All'), say('Autoral', 'Original'), 'Fan art'].map((title, i) => (
-              <button key={title} aria-pressed={filter === i} onClick={() => setFilter(i)}>
+            {Object.entries(labels).map(([key, title]) => (
+              <button key={key} aria-pressed={filter === key}
+                onClick={() => setParams(key === 'all' ? {} : { filter: key }, { preventScrollReset: true })}>
                 {title}
               </button>
             ))}
@@ -108,22 +112,38 @@ export function Gallery({ standalone = false }: { standalone?: boolean }) {
         )}
         <div className="gallery">
           {slides.map((slide, i) => (
-            <button key={slide.slug} onClick={() => setSelected(i)} aria-haspopup="dialog" data-reveal>
-              <span className="frame">
-                <img
-                  src={illustration(slide.slug, true)}
-                  srcSet={illustration(slide.slug, true) + ' 420w, ' + slide.src + ' 740w'}
-                  sizes="(max-width: 700px) 45vw, 22vw"
-                  loading={standalone && i < 4 ? 'eager' : 'lazy'}
-                  width="420"
-                  height={slide.slug === 'shadows' ? 420 : slide.slug === 'sonic-exe' ? 600 : 560}
-                  alt=""
-                />
-                <Icon name="expand" size={21} />
-              </span>
-              <span className="sr-only">{t('enlarge')} </span>
-              <strong>{slide.title}</strong> <small>{slide.type}</small>
-            </button>
+            <Fragment key={slide.slug}>
+              {import.meta.env.LOCAL_STUDIES && slide.slug === '10-minutes-david' && (
+                <div className="collection">
+                  <h2 className="subhead">10 MINUTES<em>.</em></h2>
+                  <strong>{say('Estudos rápidos de composição gráfica.', 'Quick graphic composition studies.')}</strong>
+                  <p>{say(
+                    'Uma série de experimentos visuais produzidos no Canva em aproximadamente dez minutos, explorando composição, cor e tipografia a partir de referências da cultura pop.',
+                    'A series of visual experiments made in Canva in about ten minutes each, exploring composition, color and typography through pop culture references.',
+                  )}</p>
+                  <p>{say(
+                    'Estudos pessoais de composição gráfica realizados no Canva. A edição, a tipografia e a composição visual são de Gabriel Santoni. As imagens e os personagens utilizados pertencem aos respectivos autores e titulares. Os materiais de referência foram encontrados na internet durante a época de produção, e suas fontes originais não puderam ser recuperadas.',
+                    'Personal graphic composition studies made in Canva. Editing, typography and visual composition by Gabriel Santoni. The images and characters belong to their respective creators and rights holders. The reference materials were found online when these studies were made, and their original sources could not be traced.',
+                  )}</p>
+                </div>
+              )}
+              <button data-kind={slide.category} onClick={() => setSelected(i)} aria-haspopup="dialog" data-reveal>
+                <span className="frame">
+                  <img
+                    src={illustration(slide.slug, true)}
+                    srcSet={illustration(slide.slug, true) + ' 420w, ' + slide.src + ' ' + slide.width + 'w'}
+                    sizes={slide.category === 'design' ? '(max-width: 850px) 92vw, 45vw' : '(max-width: 850px) 45vw, 22vw'}
+                    loading={standalone && i < 4 ? 'eager' : 'lazy'}
+                    width={slide.width}
+                    height={slide.height}
+                    alt=""
+                  />
+                  <Icon name="expand" size={21} />
+                </span>
+                <span className="sr-only">{t('enlarge')} </span>
+                <strong>{slide.title}</strong> <small>{labels[slide.kind]}</small>
+              </button>
+            </Fragment>
           ))}
         </div>
         {standalone ? (

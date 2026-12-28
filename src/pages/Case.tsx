@@ -16,15 +16,23 @@ function Evidence({ slug }: { slug: Project['slug'] }) {
     slug === 'aura'
       ? [
           {
-            src: illustration('nocti'),
+            src: illustration('aura-nocti-original'),
             title: say('O desenho', 'The drawing'),
             caption: say(
-              'Meu estudo da Nocti no papel, com a capa e as asas abertas.',
-              'My drawing of Nocti on paper, with a cape and outstretched wings.',
+              'Criei a Nocti para o AURA. Os óculos grandes e a capa azul destacam a silhueta da coruja roxa.',
+              'I created Nocti for AURA. Oversized glasses and a blue cape define the purple owl’s silhouette.',
             ),
           },
           {
-            src: visual('prototype-1100'),
+            src: visual('aura-wooden-prototype'),
+            title: say('A montagem', 'Assembly'),
+            caption: say(
+              'Na estrutura de madeira, a Nocti fica entre Mobi e Luno, sobre os pontos de luz.',
+              'On the wooden enclosure, Nocti sits between Mobi and Luno above the lights.',
+            ),
+          },
+          {
+            src: visual('aura-physical-prototype-1100'),
             title: say('O protótipo', 'The prototype'),
             caption: say(
               'Mobi, Nocti e Luno na apresentação do grupo, com os LEDs ligados.',
@@ -78,7 +86,7 @@ function Evidence({ slug }: { slug: Project['slug'] }) {
     <section className="evidence">
       <h2 className="subhead">
         {slug === 'aura'
-          ? say('Da folha à tela', 'From paper to screen')
+          ? say('Do desenho ao protótipo', 'From drawing to prototype')
           : say('Por dentro do sistema', 'Inside the system')}
       </h2>
       <div>

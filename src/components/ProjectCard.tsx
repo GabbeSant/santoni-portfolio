@@ -45,7 +45,12 @@ function SourceLinks({ work }: { work: WorkItem }) {
 }
 
 export function ProjectDialog({ work, onDismiss }: { work: ArchiveProject; onDismiss: () => void }) {
-  const { t, lang } = useLocale()
+  const { t, lang, say } = useLocale()
+  const lab = work.slug === 'smart'
+    ? { file: 'smart40-production-line', caption: say('Planta SMART 4.0 no laboratório.', 'The SMART 4.0 plant in the lab.') }
+    : work.slug === 'ronaldo'
+      ? { file: 'industrial-automation-station', caption: say('Sensores e atuadores da estação de laboratório.', 'Sensors and actuators at the lab station.') }
+      : null
   const dialog = useRef<HTMLDialogElement>(null)
   useLayoutEffect(() => {
     const node = dialog.current!
@@ -74,7 +79,12 @@ export function ProjectDialog({ work, onDismiss }: { work: ArchiveProject; onDis
         </button>
       </div>
       <article>
-        <ArchiveArt work={work} full />
+        {lab ? (
+          <figure className="lab-photo">
+            <img src={visual(lab.file)} alt={lab.caption} loading="lazy" />
+            <figcaption>{lab.caption}</figcaption>
+          </figure>
+        ) : <ArchiveArt work={work} full />}
         <div className="project-notes">
           <h2 id="project-title" className="subhead">{work.name}</h2>
           <Tech stack={work.stack} />

@@ -21,7 +21,7 @@ A disponibilidade profissional fica em `Hero.tsx` e `Contact.tsx`. A referência
 
 1. Em `src/data/technologies.ts`, inclua em `skills` uma chave estável em letras minúsculas. Siga a chamada de `skill` da entrada React. Informe nome ou par traduzido, categoria, cor de destaque, contexto e uma descrição verificável em dois idiomas. A ordem das propriedades determina a ordem de leitura. Se a ferramenta pertence apenas à equipe, registre-a na parte complementar de `technologies`.
 2. Em `public/technology.svg`, adicione ou substitua o `symbol` com o mesmo ID e um `viewBox` válido. Use caminhos vetoriais com `currentColor`, sem scripts ou recursos remotos. Atualize a licença em `public/licenses` e [a origem](ASSETS.md). Para compartilhar um ícone entre ferramentas, confira o mapa em `Tech.tsx`. Confira a face 3D e o fallback.
-3. Adicione a chave a `stack` nos projetos correspondentes. Reserve `firstPhase.stack` para uma etapa anterior documentada. O catálogo calcula as opções dessa união. Para evidências complementares, como o próprio portfólio ou a galeria, use `references`. Verifique a presença de um exemplo ou referência para cada competência.
+3. Adicione a chave a `stack` nos projetos correspondentes. Reserve `firstPhase.stack` para uma etapa anterior documentada. O catálogo calcula as opções dessa união. Para evidências complementares, como o próprio portfólio ou a galeria, use `references`. Quando só houver experiência acadêmica confirmada, descreva o contexto e o semestre, como nas fichas de C e PHP.
 4. Os filtros de competências vêm de `categories`. Uma nova categoria precisa de paleta em `src/three/scene.ts`, tratamento estático em `crystal.css` e revisão das quebras no celular. As áreas dos projetos ficam em `areas`. Apenas as usadas aparecem. Um trabalho pode ter várias áreas. Confira `/projects?category=backend&tech=java&view=list` e uma pesquisa como `/projects?q=cafeserra`. A busca aceita variação de acentos e caixa.
 
 ## Projetos
@@ -40,11 +40,13 @@ Para criar outro destaque completo, siga estas etapas.
 
 ## Desenhos, fotos e galeria
 
-`src/data/art.ts` associa as obras aos arquivos de `public/artwork/illustrations`. Atualmente a primeira entrada é o estudo da Nocti, autoral. Os demais trabalhos são apresentados como fan arts. A home mostra as quatro primeiras entradas. Para incluir uma segunda obra original, passe o tipo de cada obra para os dados e altere o filtro em `Gallery.tsx`, que usa o identificador `nocti`.
+`src/data/art.ts` registra categoria, tipo, dimensões e textos PT/EN. A home mostra as quatro primeiras entradas. A coruja japonesa é a ilustração pedagógica e Nocti é a coruja roxa do AURA. Confira as fontes em [ASSETS](ASSETS.md).
+
+A v0.3.1 tem 9 obras públicas. Para revisar as 14, use `npm run dev` com os dez WebP `10-minutes-*.webp` em `references/novas imagens/`. Reinicie o servidor após repor arquivos. O aviso de autoria em Gallery é bilíngue. O filtro e a referência de Canva usam a mesma condição. Para liberar a coleção no futuro, confirme créditos e permissões, mova apenas derivados autorizados para public, ajuste a condição em vite.config.ts e data/art.ts e atualize os testes das duas galerias.
 
 Para usar a rotina local de reprodução, preserve a ordem dos oito arquivos em `references/illustrations` e a lista correspondente em `scripts/art.mjs`. Acrescente os novos arquivos com nomes estáveis e confira a ordem antes de regenerar. O script atual espera ilustrações WebP. Para trocar uma única arte manualmente, substitua também a miniatura com sufixo `-420.webp` e mantenha a proporção. Atualize a origem do arquivo para que uma próxima execução do script não desfaça a troca.
 
-Não há fotografia de Gabriel no material recebido. O bloco `Story` usa fotos de desenhos. Para incluir uma foto própria, exporte uma versão de cerca de 900 px de largura, retire metadados pessoais e troque o `img` da moldura em `About.tsx`. Atualize dimensões, descrição, legenda e permissões. Para personagem, mascote e café, consulte [o inventário](ASSETS.md).
+A foto individual do SESI em Story usa characters/gabriel-sesi-graduation.webp. Preserve o enquadramento, a legenda escolar e a privacidade dos originais.
 
 ## Revisão rápida
 

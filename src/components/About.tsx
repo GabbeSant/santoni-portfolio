@@ -1,5 +1,4 @@
 import { profile } from '../data/profile'
-import { illustration } from '../data/art'
 import { useLocale } from '../i18n'
 import { Mark, SectionTag, Spark } from './Graphics'
 
@@ -51,8 +50,8 @@ export function Story() {
             <h3>{say('Do SESI ao técnico', 'From SESI to technical school')}</h3>
             <p>
               {say(
-                'Entrei no SESI no quinto ano. Conquistei uma bolsa que cobriu as mensalidades até o fim do ensino médio. No técnico em Desenvolvimento de Sistemas, juntei desenho e tecnologia no AURA.',
-                'I joined SESI in fifth grade and earned a scholarship that covered tuition through high school. In my Systems Development course I brought drawing and technology together in AURA.',
+                'Entrei no SESI no quinto ano. Conquistei uma bolsa para o ensino médio. No curso técnico de Desenvolvimento de Sistemas, desenhei a Nocti e desenvolvi o AURA com minha equipe.',
+                'I joined SESI in fifth grade and earned a high school scholarship. During my technical course in Systems Development, I designed Nocti and worked with my team to build AURA.',
               )}
             </p>
           </li>
@@ -72,19 +71,11 @@ export function Story() {
           </li>
         </ol>
       </div>
-      <div className="sketches" data-reveal>
-        <img alt="" src={illustration('goku', true)} loading="lazy" width="420" height="560" />
+      <div className="portrait" data-reveal>
         <figure>
-          <img
-            alt={say('Desenho original da coruja Nocti.', 'Original drawing of Nocti the owl.')}
-            src={illustration('nocti')}
-            loading="lazy"
-            width="744"
-            height="992"
-          />
-          <figcaption>
-            Nocti <span>/ AURA</span> <Spark />
-          </figcaption>
+          <img src="/artwork/characters/gabriel-sesi-graduation.webp" width="960" height="1200" loading="lazy"
+            alt={say('Gabriel sorrindo, de beca, com o diploma do SESI.', 'Gabriel smiling in a graduation gown, holding his SESI diploma.')} />
+          <figcaption>SESI <span>/ {say('Ensino médio', 'High school')}</span> <Spark /></figcaption>
         </figure>
       </div>
     </section>

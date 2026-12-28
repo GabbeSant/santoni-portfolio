@@ -73,7 +73,7 @@ export function App() {
     const from = previous.current
     previous.current = location
     // Filtrar na mesma página não deve deslocar a tela nem tirar o foco da busca.
-    if (path === '/projects' && from.pathname === location.pathname &&
+    if ((path === '/projects' || path === '/artwork') && from.pathname === location.pathname &&
         from.search !== location.search && !location.hash) return
     const target = document.getElementById(location.hash.slice(1)) ?? document.getElementById('content')
     if (!target || (action === 'POP' && !location.hash)) return

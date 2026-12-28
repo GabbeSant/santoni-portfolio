@@ -19,9 +19,9 @@ test.afterEach(async ({ page }) => {
   expect(await page.pageErrors()).toEqual([])
 })
 
-test('grade, cristal e catálogo em onze larguras e com texto ampliado', async ({ page }) => {
+test('grade, cristal e catálogo em doze larguras e com texto ampliado', async ({ page }) => {
   const sizes = [
-    [320, 568], [360, 800], [390, 844], [430, 932], [768, 1024], [1024, 768],
+    [320, 568], [360, 800], [375, 812], [390, 844], [430, 932], [768, 1024], [1024, 768],
     [1280, 720], [1366, 768], [1440, 900], [1920, 1080], [2560, 1440],
   ]
   await page.goto('/#skills')
@@ -58,7 +58,7 @@ test('competências visíveis, ícones locais e filtros que cobrem a grade intei
   const controls = page.locator('.skill-filters')
   const grid = page.locator('.skill-grid')
   const skills = grid.locator('button')
-  await expect(skills).toHaveCount(30)
+  await expect(skills).toHaveCount(35)
   const initial = await skills.allTextContents()
   for (const name of ['React', 'Java', 'Python', 'Docker', 'AWS']) {
     await expect(grid.getByRole('button', { name, exact: true })).toBeVisible()
@@ -75,7 +75,7 @@ test('competências visíveis, ícones locais e filtros que cobrem a grade intei
   const combined: string[] = []
   for (const [name, sample] of [
     ['Front-end', 'React'],
-    ['Back-end', 'Python'],
+    ['Programação & Back-end', 'Python'],
     ['Dados', 'SQLite'],
     ['Cloud & DevOps', 'Docker'],
     ['Automação', 'Rockwell'],
@@ -87,6 +87,31 @@ test('competências visíveis, ícones locais e filtros que cobrem a grade intei
     await expect(controls.locator('[aria-pressed=true]')).toHaveCount(1)
     await expect(grid).toContainText(sample)
     await expect(grid.locator('[aria-pressed=true]')).toHaveCount(1)
+    if (name === 'Dados' || name === 'Criatividade') {
+      const tool = name === 'Dados' ? 'Microsoft Excel' : 'Canva'
+      await grid.getByRole('button', { name: tool, exact: true }).click()
+      await expect(page.locator('.skill-detail h3')).toHaveText(tool)
+      if (tool === 'Canva') {
+        const links = page.locator('.skill-detail a')
+        if (process.env.TEST_LOCAL_STUDIES) await expect(links).toHaveAttribute('href', '/artwork?filter=design')
+        else await expect(links).toHaveCount(0)
+      }
+    }
+    if (name === 'Programação & Back-end' || name === 'Automação') {
+      const entries = name === 'Automação'
+        ? [['Structured Text (ST)', 'st', 'RSLogix 5000']]
+        : [['C', 'c', 'primeiro semestre'], ['PHP', 'php', 'terceiro semestre']]
+      for (const [label, id, context] of entries) {
+        await grid.getByRole('button', { name: label, exact: true }).press('Enter')
+        await expect(page.locator('.skill-detail p')).toContainText(context)
+        await expect(page.locator('.skills .flat-cube use')).toHaveAttribute('href', '/technology.svg#' + id)
+        if (id === 'st') {
+          await page.locator('.skill-detail button').filter({ hasText: 'RonaldoV4' }).click()
+          await expect(page.locator('.project-dialog img')).toHaveAttribute('src', /industrial-automation-station/)
+          await page.keyboard.press('Escape')
+        }
+      }
+    }
     combined.push(...await skills.allTextContents())
   }
   expect(combined.sort()).toEqual([...initial].sort())
