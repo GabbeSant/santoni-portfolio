@@ -1,0 +1,269 @@
+{
+  "date": "2026-12-28T14:56:11.391Z",
+  "chrome": "159.0.8154.113",
+  "renderer": "ANGLE (AMD, AMD Radeon RX 7600 (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "visibility": "simulated",
+  "samples": {
+    "hero": {
+      "frames": 132,
+      "fps": 60,
+      "medianMs": 16.7,
+      "p95Ms": 16.8,
+      "maxMs": 16.8,
+      "geometries": 1,
+      "textures": 0,
+      "programs": 1,
+      "calls": 2,
+      "triangles": 24
+    },
+    "skills": {
+      "frames": 129,
+      "fps": 60,
+      "medianMs": 16.7,
+      "p95Ms": 16.8,
+      "maxMs": 16.8,
+      "geometries": 1,
+      "textures": 1,
+      "programs": 1,
+      "calls": 8,
+      "triangles": 96
+    },
+    "interactions": {
+      "frames": 259,
+      "fps": 59.1,
+      "medianMs": 16.7,
+      "p95Ms": 16.8,
+      "maxMs": 33.3,
+      "geometries": 1,
+      "textures": 1,
+      "programs": 1,
+      "calls": 8,
+      "triangles": 96
+    },
+    "compact": {
+      "frames": 66,
+      "fps": 30,
+      "medianMs": 33.3,
+      "p95Ms": 33.4,
+      "maxMs": 33.4,
+      "geometries": 1,
+      "textures": 1,
+      "programs": 1,
+      "calls": 8,
+      "triangles": 96
+    }
+  },
+  "memory": [
+    {
+      "usedSize": 7624944,
+      "jsEventListeners": 327,
+      "nodes": 1769
+    },
+    {
+      "usedSize": 7763944,
+      "jsEventListeners": 327,
+      "nodes": 1769
+    },
+    {
+      "usedSize": 7935632,
+      "jsEventListeners": 327,
+      "nodes": 1769
+    },
+    {
+      "usedSize": 8022868,
+      "jsEventListeners": 327,
+      "nodes": 1769
+    },
+    {
+      "usedSize": 8127900,
+      "jsEventListeners": 327,
+      "nodes": 1769
+    },
+    {
+      "usedSize": 8191980,
+      "jsEventListeners": 327,
+      "nodes": 1769
+    },
+    {
+      "usedSize": 8260468,
+      "jsEventListeners": 327,
+      "nodes": 1769
+    },
+    {
+      "usedSize": 8522212,
+      "jsEventListeners": 327,
+      "nodes": 1769
+    },
+    {
+      "usedSize": 8584392,
+      "jsEventListeners": 327,
+      "nodes": 1769
+    },
+    {
+      "usedSize": 8614452,
+      "jsEventListeners": 327,
+      "nodes": 1769
+    },
+    {
+      "usedSize": 8637300,
+      "jsEventListeners": 327,
+      "nodes": 1769
+    },
+    {
+      "usedSize": 8693760,
+      "jsEventListeners": 327,
+      "nodes": 1769
+    },
+    {
+      "usedSize": 8724844,
+      "jsEventListeners": 327,
+      "nodes": 1769
+    },
+    {
+      "usedSize": 8766396,
+      "jsEventListeners": 327,
+      "nodes": 1769
+    },
+    {
+      "usedSize": 8784196,
+      "jsEventListeners": 327,
+      "nodes": 1769
+    },
+    {
+      "usedSize": 8804568,
+      "jsEventListeners": 327,
+      "nodes": 1769
+    },
+    {
+      "usedSize": 8814556,
+      "jsEventListeners": 327,
+      "nodes": 1769
+    },
+    {
+      "usedSize": 8859260,
+      "jsEventListeners": 327,
+      "nodes": 1769
+    },
+    {
+      "usedSize": 8873532,
+      "jsEventListeners": 327,
+      "nodes": 1769
+    },
+    {
+      "usedSize": 8905424,
+      "jsEventListeners": 327,
+      "nodes": 1769
+    }
+  ],
+  "mounts": 21,
+  "releases": [
+    {
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    {
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    {
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    {
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    {
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    {
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    {
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    {
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    {
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    {
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    {
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    {
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    {
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    {
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    {
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    {
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    {
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    {
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    {
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    {
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    {
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    }
+  ],
+  "peakActive": 1,
+  "duplicateTimes": 0,
+  "errors": []
+}

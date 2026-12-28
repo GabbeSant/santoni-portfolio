@@ -19,6 +19,40 @@ test.afterEach(async ({ page }) => {
   expect(await page.pageErrors()).toEqual([])
 })
 
+test('grade, cristal e catálogo em onze larguras e com texto ampliado', async ({ page }) => {
+  const sizes = [
+    [320, 568], [360, 800], [390, 844], [430, 932], [768, 1024], [1024, 768],
+    [1280, 720], [1366, 768], [1440, 900], [1920, 1080], [2560, 1440],
+  ]
+  await page.goto('/#skills')
+  await page.evaluate(() => document.fonts.ready)
+  const cube = page.locator('#skills .crystal')
+  for (const [width, height] of sizes) {
+    await page.setViewportSize({ width, height })
+    await checkWidth(page)
+    await cube.evaluate((el) => el.scrollIntoView({ block: 'center' }))
+    await cube.click()
+    await expect(cube).toHaveAttribute('data-split', 'false')
+    await cube.click()
+    const below = await page.locator('.skill-copy p').evaluate((el) =>
+      el.getBoundingClientRect().top - document.querySelector('.skills .crystal')!.getBoundingClientRect().bottom,
+    )
+    if (width <= 520) expect(below).toBeGreaterThanOrEqual(0)
+  }
+  await page.locator('.language').click()
+  await page.goto('/projects')
+  for (const view of ['grid', 'list']) {
+    await page.locator('button[data-view=' + view + ']').click()
+    for (const [width, height] of sizes) {
+      await page.setViewportSize({ width, height })
+      await checkWidth(page)
+    }
+  }
+  await page.setViewportSize({ width: 768, height: 1024 })
+  await page.addStyleTag({ content: 'html { font-size: 125% }' })
+  await checkWidth(page)
+})
+
 test('competências visíveis, ícones locais e filtros que cobrem a grade inteira', async ({ page }) => {
   await page.goto('/#skills')
   const controls = page.locator('.skill-filters')

@@ -2,11 +2,13 @@
 
 ## Perfil, currículo e disponibilidade
 
-Edite `src/data/profile.ts`. Nome profissional, nome completo, cidade, faculdade e links estão no objeto `profile`. O LinkedIn segue o [perfil público de Gabriel no GitHub](https://github.com/GabbeSant). Os campos `email` e `resume` começam vazios, por isso os respectivos links não aparecem.
+Nome profissional, nome completo, cidade, faculdade e links ficam em `src/data/profile.ts`. O LinkedIn segue o [perfil público de Gabriel no GitHub](https://github.com/GabbeSant). Os dois recursos abaixo são independentes.
 
-Para incluir o currículo, salve o PDF revisado em `public/curriculo.pdf` e preencha `resume` com `'/curriculo.pdf'`. O cabeçalho e a capa passam a oferecer o documento. O GitHub continua no contato. Para incluir e-mail, preencha apenas o endereço em `email`. O componente acrescenta `mailto:`. Revise também a chamada em `Contact.tsx` se o canal preferido mudar.
+1. Grave o currículo revisado em `public/curriculo.pdf`. O Vite verifica se o arquivo começa com a assinatura PDF. Revise o conteúdo e abra o documento para conferir a integridade. Com PDF, o cabeçalho e o rodapé ganham o link de currículo e o segundo botão da capa oferece o arquivo. GitHub continua no rodapé. Remova o arquivo para desativar.
+2. Crie `.env.local` na raiz ou edite o existente. Escreva `VITE_CONTACT_EMAIL=` e imediatamente após o sinal de igual insira o endereço profissional real, sem o prefixo mailto. É um dado público incluído no HTML e JavaScript. A validação simples verifica o formato. Deixe vazio para desativar. O rodapé passa a oferecer e-mail e cópia. A cópia precisa de HTTPS ou localhost e da permissão do navegador. Se falhar, selecione o texto.
+3. Reinicie o servidor de desenvolvimento ou rode `npm run build` e `npm run preview`. Confira em PT e EN a capa, o menu, o rodapé, a abertura do PDF e o aviso de cópia.
 
-A disponibilidade profissional fica em `Contact.tsx`. A referência ao último ano em 2027 fica em `About.tsx`. O ano do rodapé é uma marca editorial de 2026. Revise os três ao atualizar o momento profissional.
+A disponibilidade profissional fica em `Hero.tsx` e `Contact.tsx`. A referência ao último ano em 2027 fica em `About.tsx`. O ano do rodapé é uma marca editorial de 2026.
 
 ## Textos em português e inglês
 
@@ -15,9 +17,18 @@ A disponibilidade profissional fica em `Contact.tsx`. A referência ao último a
 3. Revise textos alternativos, rótulos de botões, legendas, páginas de erro e `src/app/meta.ts`. Títulos próprios e nomes oficiais podem permanecer como no original.
 4. Troque o idioma, recarregue a rota e compare a quebra de linha em 320, 390, 768 e 1.366 px. Verifique a leitura dos títulos mais longos.
 
+## Tecnologias e filtros
+
+1. Em `src/data/technologies.ts`, inclua em `skills` uma chave estável em letras minúsculas. Siga a chamada de `skill` da entrada React. Informe nome ou par traduzido, categoria, cor de destaque, contexto e uma descrição verificável em dois idiomas. A ordem das propriedades determina a ordem de leitura. Se a ferramenta pertence apenas à equipe, registre-a na parte complementar de `technologies`.
+2. Em `public/technology.svg`, adicione ou substitua o `symbol` com o mesmo ID e um `viewBox` válido. Use caminhos vetoriais com `currentColor`, sem scripts ou recursos remotos. Atualize a licença em `public/licenses` e [a origem](ASSETS.md). Para compartilhar um ícone entre ferramentas, confira o mapa em `Tech.tsx`. Confira a face 3D e o fallback.
+3. Adicione a chave a `stack` nos projetos correspondentes. Reserve `firstPhase.stack` para uma etapa anterior documentada. O catálogo calcula as opções dessa união. Para evidências complementares, como o próprio portfólio ou a galeria, use `references`. Verifique a presença de um exemplo ou referência para cada competência.
+4. Os filtros de competências vêm de `categories`. Uma nova categoria precisa de paleta em `src/three/scene.ts`, tratamento estático em `crystal.css` e revisão das quebras no celular. As áreas dos projetos ficam em `areas`. Apenas as usadas aparecem. Um trabalho pode ter várias áreas. Confira `/projects?category=backend&tech=java&view=list` e uma pesquisa como `/projects?q=cafeserra`. A busca aceita variação de acentos e caixa.
+
 ## Projetos
 
-A ordem em `src/data/projects.ts` controla o encadeamento entre artigos. Os três destaques atuais também ocupam a faixa na capa. Para um novo trabalho, prefira começar pela lista `archive`. Cada tupla contém o nome público, o nome do repositório na conta GabbeSant, o resumo das tecnologias e a descrição bilíngue. Uma string vazia no campo de repositório remove o link. O texto secundário de laboratório é específico do RonaldoV4 e pode ser individualizado ao criar uma nova entrada sem URL.
+A ordem em `src/data/projects.ts` controla os artigos e a numeração do arquivo. Para um novo trabalho secundário, acrescente um objeto a `archive` com `kind: 'archive'`, slug único, nome, categoria traduzida, áreas, tecnologias, capa, resumo, detalhe e contribuição. Omita `repo` e `preview` quando indisponíveis. O campo `repo` usa o nome exato na conta de Gabriel. Não atribua a Gabriel toda a stack de um projeto coletivo.
+
+Exporte uma capa 16∶9 para `public/artwork/projects/` com nomes `slug-480.webp` e `slug-960.webp`, dimensões 480 × 270 e 960 × 540. Em `cover.file` use apenas o prefixo, sem largura nem extensão. Traduza `cover.alt` e identifique se é esquema ou captura. O [processo das capas](ARCHIVE_ART.md) mostra como reproduzir os recursos. Confira a ordem e os números nos testes ao mudar o inventário.
 
 Para criar outro destaque completo, siga estas etapas.
 

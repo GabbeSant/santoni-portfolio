@@ -26,7 +26,7 @@ export function Skills() {
   const index = visible.indexOf(active)
   const label = (key: Filter) => key === 'all' ? say('Todas', 'All') : categories[key][lang]
 
-  // No celular, o detalhe ocupa a linha logo abaixo da tecnologia escolhida.
+  // No celular, preserve as primeiras tecnologias acima do detalhe.
   useLayoutEffect(() => {
     if (!reveal.current || !grid.current || !detail.current) return
     reveal.current = false
@@ -50,7 +50,7 @@ export function Skills() {
     if (!Object.hasOwn(destination, event.key)) return
     event.preventDefault()
     const next = Math.min(Math.max(0, destination[event.key]), visible.length - 1)
-    reveal.current = true
+    reveal.current = next !== index
     setActive(visible[next])
     buttons[next].focus({ preventScroll: true })
   }
@@ -65,7 +65,7 @@ export function Skills() {
               {say('Na prática', 'In practice')}<em>.</em>
             </h2>
           </div>
-          <p>{say('Selecione uma tecnologia para ver onde e como a usei.', 'Pick a technology to see where and how I used it.')}</p>
+          <p>{say('Escolha uma tecnologia e veja os projetos.', 'Pick a technology to explore the projects.')}</p>
         </div>
         <div className="skill-filters filter-rail" role="group" aria-label={say('Filtrar competências', 'Filter skills')}>
           {filters.map((key) => (
@@ -103,7 +103,7 @@ export function Skills() {
                 aria-controls="skill-info"
                 tabIndex={id === active ? 0 : -1}
                 onClick={() => {
-                  reveal.current = true
+                  reveal.current = active !== id
                   setActive(id)
                 }}
               >
@@ -118,8 +118,10 @@ export function Skills() {
             </div>
             <div className="skill-detail" id="skill-info" aria-live="polite" aria-atomic="true">
               <div className="skill-copy" key={active}>
-                <span className="micro">{categories[selected.category][lang]} · {selected.context[lang]}</span>
-                <h3 className="subhead">{selected.name[lang]}</h3>
+                <div className="skill-title">
+                  <span className="micro">{categories[selected.category][lang]} · {selected.context[lang]}</span>
+                  <h3 className="subhead">{selected.name[lang]}</h3>
+                </div>
                 <p>{selected.description[lang]}</p>
               </div>
               <div className="skill-links">

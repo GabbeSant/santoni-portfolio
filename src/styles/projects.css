@@ -112,6 +112,11 @@
   overscroll-behavior: contain;
 }
 .project-dialog[open] { animation: page-in 240ms var(--ease); }
+@media (min-width: 960px) {
+  .project-dialog { width: min(1100px, 90vw); }
+  .project-dialog article { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+  .project-dialog .archive-art { padding-left: 24px; }
+}
 .dialog-bar {
   position: sticky;
   top: 0;

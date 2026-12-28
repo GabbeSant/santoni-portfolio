@@ -132,7 +132,8 @@ try {
   await scrollToCube()
 
   const memory = []
-  for (let i = 0; i < 5; i++) {
+  const cycles = process.argv.includes('--long') ? 20 : 5
+  for (let i = 0; i < cycles; i++) {
     await page.locator('.strip a').nth(i % 3).click()
     await page.locator('.case-page').waitFor()
     await page.locator('canvas').waitFor({ state: 'detached' })
@@ -158,7 +159,7 @@ try {
   const json = JSON.stringify(result, null, 2)
   console.log(json)
   await mkdir('.qa', { recursive: true })
-  await writeFile('.qa/webgl.json', json + '\n')
+  await writeFile(cycles === 20 ? '.qa/webgl-long.json' : '.qa/webgl.json', json + '\n')
   assert.equal(peakActive, 1)
   assert.equal(mounts, releases.length)
   assert.ok(releases.every((r) => r.geometries === 0 && r.textures === 0 && r.programs === 0))

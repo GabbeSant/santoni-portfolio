@@ -1,5 +1,56 @@
 # Relatório técnico de validação
 
+## v0.2.0 · 28 de dezembro de 2026
+
+No Windows com Node 24.22.0, npm 11.19.1 e Chrome 159.0.8154.113 em modo headless, passaram `npm run lint`, `npm run typecheck`, `npm run build`, `npm run captures` e **39 de 39 testes** em 40,5 s na execução final. A build gerou sete documentos. O pacote inicial de JS ocupa 125,35 kB gzip. A cena separada ocupa 128,39 kB e o módulo de revelação 44,39 kB. O Git local já continha o commit 0afa8b3 ao retomar. Não houve publicação nesta execução.
+
+### Navegação e acessibilidade
+
+- Os 32 cenários históricos foram preservados, substituindo a expectativa do acordeão pela seleção de Back-end, Java e HEMEC. Há sete novos testes. Eles cobrem as relações, o arquivo, a URL, o teclado, a volta do estudo, o toque, a ausência de estouro horizontal e os destinos do HTML antes da hidratação.
+- As sete rotas passaram por axe em PT escuro no desktop e EN claro no celular. Uma análise adicional do diálogo em inglês claro totalizou 15 análises sem violações nas regras A e AA selecionadas. A suíte verifica console, decodificação de imagens, foco, redução de movimento, indisponibilidade e recuperação do WebGL.
+- A capa, competências e o catálogo foram exercitados em 320 × 568, 360 × 800, 390 × 844, 430 × 932, 768 × 1.024, 1.024 × 768, 1.280 × 720, 1.366 × 768, 1.440 × 900, 1.920 × 1.080 e 2.560 × 1.440. Testado também o catálogo em lista com texto raiz a 125% em 768 px. Não houve ensaio manual de zoom do navegador, leitor de tela ou dispositivos físicos.
+- Na primeira rodada, o brilho do cristal interceptou o filtro e o fechamento assíncrono deixou dois diálogos no DOM por um instante. Corrigidos com áreas decorativas sem eventos de ponteiro, desmontagem síncrona e retorno de foco. Na segunda, a grade filtrada passou a preencher as linhas, os detalhes ganharam duas colunas no desktop e o cubo ganhou área própria junto ao título em telas pequenas. Conferimos novamente o menor tamanho e o texto longo em Criação de personagens.
+- Um ensaio local isolado com endereço reservado para teste e área de transferência simulada verificou o caminho de sucesso e a orientação manual em PT e EN. Nenhum endereço de teste foi gravado no produto. Sem PDF real, conferimos a ausência do link. O download real continua pendente.
+- O sandbox bloqueou o encerramento automático da primeira prévia no Windows. Após fechar o processo de prévia criado para esse teste, os 38 cenários de então terminaram com sucesso. A execução de 39 testes usou `BASE_URL` com uma prévia Vite local gerenciada separadamente.
+
+### Lighthouse
+
+Medianas independentes de três carregamentos por perfil da home sem interação. [Histórico da v0.1](lighthouse.json) e [amostras da v0.2](lighthouse-v0.2.json). Nova medição pontual da v0.1 antes das alterações na porta 4182 obteve desempenho 97 e 100, LCP de 2,26 e 0,61 s e a mesma transferência histórica. A tabela usa as medianas para manter a comparação consistente.
+
+| Métrica | v0.1 celular | v0.2 celular | v0.1 desktop | v0.2 desktop |
+| --- | ---: | ---: | ---: | ---: |
+| Desempenho | 98 | 98 | 98 | 100 |
+| Acessibilidade | 100 | 100 | 100 | 100 |
+| Boas práticas | 100 | 100 | 100 | 100 |
+| SEO | 100 | 100 | 100 | 100 |
+| FCP | 0,76 s | 0,85 s | 0,21 s | 0,23 s |
+| LCP | 2,26 s | 2,34 s | 0,61 s | 0,69 s |
+| CLS | 0 | 0 | 0,000035 | 0,000035 |
+| Bloqueio total | 62,5 ms | 52,5 ms | 110 ms | 0 ms |
+| Índice de velocidade | 2,44 s | 1,71 s | 0,79 s | 0,82 s |
+| Transferência | 482.373 B | 517.243 B | 582.339 B | 745.845 B |
+
+As notas individuais foram 98, 98 e 96 no celular e 93, 100 e 100 no desktop. A primeira de desktop teve 204 ms de bloqueio e ficou abaixo da meta de 95. O acréscimo de transferência foi de 7,2% e 28,1%, respectivamente. No desktop, duas capas antecipadas pelo navegador somam 128.636 bytes de transferência. O sprite, a interface e o HTML adicional explicam a maior parte do restante. A experiência mantém os alvos medianos de LCP e CLS. INP de campo indisponível.
+
+### Three.js em uso
+
+O Chrome informou ANGLE com Radeon RX 7600 e Direct3D 11. A opção de lançamento admite SwiftShader. O identificador observado foi o da Radeon. Os números descrevem chamadas de renderização locais, inclusive ao emular 390 px. Um telefone real pode ter outro desempenho.
+
+| Cenário | FPS | Mediana | P95 | Desenhos por quadro | Texturas |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Capa | 60 | 16,7 ms | 16,8 ms | 2 | 0 |
+| Competências | 60 | 16,7 ms | 16,8 ms | 8 | 1 |
+| Filtros, tecnologias e temas | 59,1 | 16,7 ms | 16,8 ms | 8 | 1 |
+| Janela de 390 px | 30 | 33,3 ms | 33,4 ms | 8 | 1 |
+
+O [ensaio principal](webgl-v0.2.json) acionou o cubo, rolou para fora de cena, realizou 14 mudanças de filtro e 14 seleções, alternou temas, redimensionou a janela e voltou de cinco estudos de caso. Como as duas abas mantiveram foco, o teste simulou a mudança de visibilidade. Houve uma geometria, no máximo uma cena ativa, seis liberações com contadores zerados, zero timestamps duplicados e nenhum erro de página ou console registrado.
+
+No [ensaio de 20 ciclos](webgl-long-v0.2.json), após coleta forçada, o heap passou de 7.624.944 para 8.905.424 bytes, com 327 ouvintes e 1.769 nós em todas as amostras. Houve 21 liberações sem resíduos nos contadores do renderizador. A memória JavaScript cresceu aproximadamente 1,28 MB. O teste não isola a origem desse crescimento. Uma próxima auditoria deve comparar objetos retidos após aquecimento.
+
+Para repetir, depois do build, use `node scripts/lighthouse.mjs`, `node scripts/webgl.mjs` e `node scripts/webgl.mjs --long` em sequência. Cada roteiro abre e fecha a própria prévia. As saídas ficam em `.qa`. O Lighthouse exigiu acesso ao canal local de diagnóstico do Chrome fora do sandbox. O [relatório de entrega](RELEASE_0.2.0.md) reúne as imagens. O registro a seguir preserva a primeira edição. Os arquivos de captura com nomes comuns foram atualizados para a versão atual.
+
+## Histórico da v0.1
+
 **Data de referência** 27 de dezembro de 2026. Todas as execuções foram locais. Não houve deploy, commit remoto nem alteração nos repositórios consultados.
 
 ## Resultado

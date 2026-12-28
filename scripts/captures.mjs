@@ -52,11 +52,36 @@ try {
     } else await save(width === 1440 ? 'desktop' : 'mobile')
   }
 
+  async function section(selector, name) {
+    await page.locator(selector).evaluate((el) => el.scrollIntoView({ block: 'start', behavior: 'instant' }))
+    if (selector === '#skills') await page.locator('.skills [data-live]').waitFor()
+    await page.waitForTimeout(900)
+    await save(name)
+  }
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await section('#skills', 'skills')
+  await page.locator('.skill-filters button').nth(2).click()
+  await section('#skills', 'skills-backend')
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.locator('.skill-filters button').first().click()
+  await page.locator('.skill-grid button').nth(4).click()
+  await page.locator('.language').click()
+  await page.locator('.theme-button').click()
+  await section('#skills', 'skills-mobile')
+  await page.locator('.language').click()
+  await page.locator('.theme-button').click()
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto(url)
   await ready()
   await save('home', true)
+  await page.locator('#archive').screenshot({ path: out + '/archive.jpg', quality: 90 })
+  await page.locator('#archive [data-slug=etegames] .card-action').click()
+  await page.locator('.project-dialog[open]').waitFor()
+  await ready()
+  await save('project-detail')
+  await page.keyboard.press('Escape')
+  await page.evaluate(() => window.scrollTo(0, 0))
   await page.locator('.theme-button').click()
   await page.locator('.language').click()
   await save('light-en')
@@ -73,6 +98,16 @@ try {
     await page.goto(url + path)
     await ready()
     await save(path.split('/').pop(), true)
+    if (path === 'projects') {
+      await page.locator('.language').click()
+      await page.locator('.theme-button').click()
+      await page.locator('button[data-view=list]').click()
+      await page.locator('select[name=tech]').selectOption('java')
+      await page.locator('.catalog-results[data-view=list]').waitFor()
+      await save('projects-list')
+      await page.locator('.language').click()
+      await page.locator('.theme-button').click()
+    }
   }
 } finally {
   await browser.close()

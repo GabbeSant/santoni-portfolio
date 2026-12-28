@@ -111,7 +111,7 @@ export function Catalog() {
           </button>
         )}
       </div>
-      <div className="catalog-results" data-view={view}>
+      <div className="catalog-results" id="archive" data-view={view}>
         {results.map((work) => <ProjectCard key={work.slug} work={work} match={tech} />)}
       </div>
       {!results.length && (

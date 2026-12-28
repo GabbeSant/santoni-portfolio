@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { visual } from '../data/art'
 import { archive, repository, type ArchiveProject, type WorkItem } from '../data/projects'
@@ -47,7 +47,7 @@ function SourceLinks({ work }: { work: WorkItem }) {
 export function ProjectDialog({ work, onDismiss }: { work: ArchiveProject; onDismiss: () => void }) {
   const { t, lang } = useLocale()
   const dialog = useRef<HTMLDialogElement>(null)
-  useEffect(() => {
+  useLayoutEffect(() => {
     const node = dialog.current!
     const trigger = document.activeElement
     node.showModal()
@@ -61,12 +61,15 @@ export function ProjectDialog({ work, onDismiss }: { work: ArchiveProject; onDis
       ref={dialog}
       className="project-dialog"
       aria-labelledby="project-title"
-      onClose={onDismiss}
-      onClick={(e) => { if (e.target === dialog.current) dialog.current.close() }}
+      onCancel={(event) => {
+        event.preventDefault()
+        onDismiss()
+      }}
+      onClick={(e) => { if (e.target === dialog.current) onDismiss() }}
     >
       <div className="dialog-bar">
         <span className="micro">{work.category[lang]}</span>
-        <button type="button" className="icon-btn" aria-label={t('close')} onClick={() => dialog.current?.close()}>
+        <button type="button" className="icon-btn" aria-label={t('close')} onClick={onDismiss}>
           <Icon name="close" />
         </button>
       </div>

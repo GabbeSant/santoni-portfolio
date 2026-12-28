@@ -1,5 +1,7 @@
 # A cena de cristal na v0.2.0
 
+Para o ensaio de 20 ciclos, use `node scripts/webgl.mjs --long` depois de gerar a build. O arquivo `.qa/webgl-long.json` fica separado da amostra curta de cinco ciclos. Veja [as medições desta edição](QA_REPORT.md).
+
 ## O caminho até um quadro
 
 `Crystal.tsx` declara um botão e um elemento `.cube-slot`. Cada botão guarda seu próprio estado `split`. O HTML inicial já contém o SVG. Na primeira interação, `useMotion` carrega `scene.ts` se o movimento estiver habilitado. A função `mountScene(slots)` pede um contexto WebGL 2 com transparência e preferência de baixo consumo.

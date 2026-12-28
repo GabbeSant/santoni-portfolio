@@ -1,0 +1,119 @@
+{
+  "date": "2026-12-28T14:52:34.146Z",
+  "chrome": "159.0.8154.113",
+  "renderer": "ANGLE (AMD, AMD Radeon RX 7600 (0x00007480) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "visibility": "simulated",
+  "samples": {
+    "hero": {
+      "frames": 133,
+      "fps": 60,
+      "medianMs": 16.7,
+      "p95Ms": 16.8,
+      "maxMs": 16.8,
+      "geometries": 1,
+      "textures": 0,
+      "programs": 1,
+      "calls": 2,
+      "triangles": 24
+    },
+    "skills": {
+      "frames": 133,
+      "fps": 60,
+      "medianMs": 16.7,
+      "p95Ms": 16.8,
+      "maxMs": 16.8,
+      "geometries": 1,
+      "textures": 1,
+      "programs": 1,
+      "calls": 8,
+      "triangles": 96
+    },
+    "interactions": {
+      "frames": 256,
+      "fps": 59.1,
+      "medianMs": 16.7,
+      "p95Ms": 16.8,
+      "maxMs": 33.4,
+      "geometries": 1,
+      "textures": 1,
+      "programs": 1,
+      "calls": 8,
+      "triangles": 96
+    },
+    "compact": {
+      "frames": 66,
+      "fps": 30,
+      "medianMs": 33.3,
+      "p95Ms": 33.4,
+      "maxMs": 33.5,
+      "geometries": 1,
+      "textures": 1,
+      "programs": 1,
+      "calls": 8,
+      "triangles": 96
+    }
+  },
+  "memory": [
+    {
+      "usedSize": 7624732,
+      "jsEventListeners": 327,
+      "nodes": 1769
+    },
+    {
+      "usedSize": 7759052,
+      "jsEventListeners": 327,
+      "nodes": 1769
+    },
+    {
+      "usedSize": 7956600,
+      "jsEventListeners": 327,
+      "nodes": 1769
+    },
+    {
+      "usedSize": 8035004,
+      "jsEventListeners": 327,
+      "nodes": 1769
+    },
+    {
+      "usedSize": 8137588,
+      "jsEventListeners": 327,
+      "nodes": 1769
+    }
+  ],
+  "mounts": 6,
+  "releases": [
+    {
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    {
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    {
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    {
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    {
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    },
+    {
+      "geometries": 0,
+      "textures": 0,
+      "programs": 0
+    }
+  ],
+  "peakActive": 1,
+  "duplicateTimes": 0,
+  "errors": []
+}
