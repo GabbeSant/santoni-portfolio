@@ -76,10 +76,18 @@ Fontes privadas em `references/novas imagens`. Derivados em `public/artwork`, re
 | --- | --- |
 | 11200424form_sesi… | characters/gabriel-sesi-graduation.webp, 960 × 1200. Retrato individual, recorte sem retoque facial. A foto de grupo 11185150 ficou de fora. |
 | IMG-20251024-WA0000 | illustrations/aura-nocti-original.webp, original do AURA. O desenho antes identificado com esse nome passou a japanese-owl. |
-| David, Eren, Okarun, DRACULAURA, Gon | illustrations/10-minutes-*.webp, 1280 × 720. Edição e composição de Gabriel no Canva. Antes da divulgação, identificar fontes, creditar ilustradores e verificar permissões para cada peça. |
-| 26-EXT-ADS1-BANNER.pdf | Banner e slides (`Libras-na-Pratica.pdf`) somente na pasta privada. A autorização de uso da imagem da pessoa retratada está pendente. Créditos do projeto coletivo, conforme o banner — Arthur Reis, Beatriz Alburqueque, Bruno Gomes, Felipe Saadi, Gabriel Santoni, Guilherme Rodrigues, Gustavo Maschette e Jefferson José. Orientação de Caio Vinicius. |
+| David, Eren, Okarun, DRACULAURA, Gon | Estudos locais de composição gráfica. Os cinco PNGs, os WebP de 1280 × 720 e as miniaturas de 420 px ficam em `references/novas imagens/`. |
+| 26-EXT-ADS1-BANNER.pdf | Banner e slides (`Libras-na-Pratica.pdf`) somente na pasta privada. Exclusão por decisão editorial do proprietário na v0.3.1. Créditos do projeto coletivo, conforme o banner — Arthur Reis, Beatriz Alburqueque, Bruno Gomes, Felipe Saadi, Gabriel Santoni, Guilherme Rodrigues, Gustavo Maschette e Jefferson José. Orientação de Caio Vinicius. |
 | PNGs 13_42_29 e 13_42_24 | projects/aura-wooden-prototype.webp usa a montagem sem pessoas do primeiro registro. O segundo ficou de fora. A foto com LEDs já existia em aura-physical-prototype-1100.webp. |
 | PNGs 13_42_37 e 13_42_47 | projects/smart40-production-line.webp e projects/industrial-automation-station.webp. Enquadramento da planta sem rosto de terceiros e detalhe da estação. Registros de laboratório, sem atribuição de código. |
 | PNGs 13_42_41, 44 e 50 | Detalhes redundantes, baixa resolução ou quadro de aula. Sem uso público. |
 
 Gabriel selecionou e forneceu as fotografias industriais, os registros do AURA e as demais fotos desta pasta. Os arquivos chamados “Imagem do ChatGPT” são fotografias que ele já havia anexado à conversa e baixou novamente. O nome vem desse download. O fornecimento registra a origem dos arquivos recebidos. A autoria, os créditos de terceiros e a autorização para publicar cada imagem são informações distintas.
+
+## 0.3.1 · Final Touches
+
+Gabriel Santoni encontrou na internet as referências de David, Eren, Okarun, Draculaura e Gon quando produziu 10 MINUTES. Ele tentou reencontrá-las e não conseguiu recuperar os endereços originais, todos os nomes dos artistas ou as licenças. Gabriel realizou a edição, a disposição dos elementos, a tipografia, o tratamento visual e a composição no Canva. As imagens e os personagens pertencem aos respectivos autores e titulares. O aviso bilíngue registra os créditos conhecidos. A publicação depende de permissões ainda desconhecidas.
+
+Os dez WebP de 10 MINUTES. constam no histórico em `b0c556b`. A versão 0.3.1 os retira da árvore pública e usa cópias locais privadas. A distribuição tem 9 obras. A revisão local com os recursos completos tem 14.
+
+Os pictogramas de C e PHP são desenhos vetoriais locais no sprite. Structured Text reutiliza o símbolo `st`. A grade, o cristal e o fallback usam os mesmos identificadores.

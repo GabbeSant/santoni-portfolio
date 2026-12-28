@@ -2,7 +2,7 @@ import { copy as c, type Copy } from './profile'
 
 export const categories = {
   frontend: c('Front-end', 'Front-end'),
-  backend: c('Back-end', 'Back-end'),
+  backend: c('Programação & Back-end', 'Programming & Back-end'),
   data: c('Dados', 'Data'),
   devops: c('Cloud & DevOps', 'Cloud & DevOps'),
   automation: c('Automação', 'Automation'),
@@ -41,6 +41,14 @@ export const skills = {
   java: skill('Java', 'backend', '#ff926e', 'coursework', c(
     'No ETEGAMES, trabalhei nas regras da carteira e da compra. Os testes cobrem saldo insuficiente e jogos que já estão na biblioteca.',
     'I worked on the wallet and purchase rules in ETEGAMES. The tests cover insufficient funds and games already in the library.',
+  )),
+  c: skill('C', 'backend', '#659ad2', 'coursework', c(
+    'No primeiro semestre de ADS na Faculdade SENAI Mariano Ferraz, aprendi lógica de programação em C. Usei condicionais e laços de repetição para resolver problemas com algoritmos.',
+    'In my first semester of Systems Analysis and Development at Faculdade SENAI Mariano Ferraz, I learned programming fundamentals in C, using conditionals and loops to solve problems with algorithms.',
+  )),
+  php: skill('PHP', 'backend', '#8993be', 'coursework', c(
+    'Utilizei PHP com frequência no terceiro semestre do curso técnico de Desenvolvimento de Sistemas, antes da graduação em ADS. Desenvolvi aplicações web dinâmicas e trabalhei com a comunicação entre interfaces, servidores e bancos de dados.',
+    'I used PHP regularly during the third semester of my technical program in Systems Development, before starting my degree. I built dynamic web applications and worked on communication between user interfaces, servers and databases.',
   )),
   python: skill('Python', 'backend', '#ffdb69', 'coursework', c(
     'Dos laços de repetição nos notebooks à primeira API do HEMEC, usei Python para praticar lógica e trabalhar com rotas e registros.',
@@ -134,6 +142,10 @@ export const skills = {
     'Trabalhei com um controlador Rockwell no laboratório para coordenar sensores e atuadores durante a classificação de peças.',
     'I worked with a Rockwell controller in the lab to coordinate sensors and actuators while sorting parts.',
   )),
+  st: skill('Structured Text (ST)', 'automation', '#87d8ff', 'lab', c(
+    'Nas aulas de Automação Industrial do SENAI, usei Structured Text no RSLogix 5000 para programar um CLP Rockwell. No RonaldoV4, implementei e validei na estação física o sequenciamento, a temporização, a leitura de sensores, o controle de atuadores e a classificação de peças por material.',
+    'In my Industrial Automation classes at SENAI, I used Structured Text in RSLogix 5000 to program a Rockwell PLC. For RonaldoV4, I implemented and tested sequencing, timing, sensor readings, actuator control and material sorting on a physical station.',
+  )),
   nodered: skill('Node-RED', 'automation', '#ff97a0', 'team', c(
     'Tive contato com fluxos de integração no SMART 4.0. Minha participação na equipe foi pontual.',
     'SMART 4.0 introduced me to integration flows. I had a limited role on the team.',
@@ -182,6 +194,5 @@ export const technologies = {
   hub: tool('Docker Hub', '#61bcff'),
   jupyter: tool('Jupyter', '#ffac71'),
   junit5: tool('JUnit 5', '#94dcac'),
-  st: { name: c('Texto Estruturado', 'Structured Text'), accent: '#87d8ff' },
 }
 export type TechnologyId = keyof typeof technologies

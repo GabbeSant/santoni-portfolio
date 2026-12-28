@@ -1,9 +1,10 @@
 import { copy as c, profile, type Copy } from './profile'
+import { showStudies } from './art'
 import { categories, type SkillId, type TechnologyId } from './technologies'
 
 export const areas = {
   frontend: categories.frontend,
-  backend: categories.backend,
+  backend: c('Back-end', 'Back-end'),
   fullstack: c('Full stack', 'Full stack'),
   devops: categories.devops,
   automation: categories.automation,
@@ -322,7 +323,9 @@ export const references: { label: Copy; href: string; skills: SkillId[] }[] = [
     href: repository('OFX-Dashboard') + '/blob/main/Teste_Importacao_OFX/app.py',
     skills: ['flask'],
   },
-  { label: c('Design gráfico', 'Graphic design'), href: '/artwork?filter=design', skills: ['canva'] },
+  ...(showStudies ? [{
+    label: c('Design gráfico', 'Graphic design'), href: '/artwork?filter=design', skills: ['canva'] as SkillId[],
+  }] : []),
   { label: c('Estúdio de arte', 'Art studio'), href: '/artwork', skills: ['drawing', 'character'] },
   { label: c('Minha história', 'My story'), href: '/#about', skills: ['digital'] },
 ]

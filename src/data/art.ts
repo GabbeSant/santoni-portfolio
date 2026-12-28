@@ -59,6 +59,8 @@ const fanArt = [
   ],
 ] as const
 
+export const showStudies = import.meta.env.LOCAL_STUDIES === true
+
 const designs = [
   ['david', 'David', c('Tipografia vertical sobre amarelo e camadas de cor.', 'Vertical type on yellow with overlapping layers of color.')],
   ['eren', 'Eren', c('Retrato em verde sobre uma sequência de quadrinhos em preto e branco.', 'A green portrait over black-and-white manga panels.')],
@@ -97,15 +99,19 @@ export const art: Artwork[] = [
     width: slug === 'shadows' ? 992 : slug === 'sonic-exe' ? 694 : 744, height: 992,
     category: slug === 'shadows' ? 'digital' as const : 'traditional' as const,
   })),
-  ...designs.map(([slug, title, detail]) => ({
+  ...(import.meta.env.LOCAL_STUDIES ? designs.map(([slug, title, detail]) => ({
     slug: '10-minutes-' + slug, title: c(title, title), category: 'design' as const, kind: 'design' as const, width: 1280, height: 720,
     caption: c(
       detail.pt + ' Edição e composição no Canva por Gabriel Santoni com imagens preexistentes.',
       detail.en + ' Edited and composed in Canva by Gabriel Santoni using existing images.',
     ),
-  })),
+  })) : []),
 ]
 
-export const illustration = (slug: string, small = false) =>
-  '/artwork/illustrations/' + slug + (small ? '-420' : '') + '.webp'
+export function illustration(slug: string, small = false) {
+  const folder = import.meta.env.LOCAL_STUDIES && slug.startsWith('10-minutes-')
+    ? '/references/novas%20imagens/'
+    : '/artwork/illustrations/'
+  return folder + slug + (small ? '-420' : '') + '.webp'
+}
 export const visual = (name: string) => '/artwork/projects/' + name + '.webp'

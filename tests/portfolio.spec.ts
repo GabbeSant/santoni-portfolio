@@ -146,8 +146,16 @@ test('menu móvel, sobre, contato, mascote e retorno', async ({ page }) => {
 test('galeria, filtros, teclado e restauração de foco', async ({ page }) => {
   await page.goto('/artwork')
   const work = page.locator('.gallery button')
-  await expect(work).toHaveCount(14)
-  for (const [name, count] of [['Tradicional', 7], ['Digital', 2], ['Design gráfico', 5]] as const) {
+  const local = Boolean(process.env.TEST_LOCAL_STUDIES)
+  await expect(work).toHaveCount(local ? 14 : 9)
+  const filters: [string, number][] = [['Tradicional', 7], ['Digital', 2]]
+  if (local) filters.push(['Design gráfico', 5])
+  else {
+    await expect(page.locator('.filters')).not.toContainText('Design gráfico')
+    await page.goto('/artwork?filter=design')
+    await expect(work).toHaveCount(9)
+  }
+  for (const [name, count] of filters) {
     await page.getByRole('button', { name, exact: true }).click()
     await expect(work).toHaveCount(count)
     if (count === 5) {
@@ -181,7 +189,7 @@ test('diagramas, competências e caminho desconhecido', async ({ page }) => {
   await page.goto('/nao-existe')
   await expect(page.locator('h1')).toContainText('404')
   await page.locator('.missing .btn').click()
-  const backend = page.getByRole('button', { name: 'Back-end', exact: true })
+  const backend = page.getByRole('button', { name: 'Programação & Back-end', exact: true })
   await backend.click()
   await expect(backend).toHaveAttribute('aria-pressed', 'true')
   await expect(page.locator('.skill-grid')).not.toContainText('React')

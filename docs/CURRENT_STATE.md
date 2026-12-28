@@ -1,13 +1,14 @@
-# 0.3.0 · Behind the Cube
+# 0.3.1 · Final Touches
 
-Sete páginas pré-renderizadas. PT/EN, dois temas, animações com movimento reduzido e cristal compartilhado. O catálogo mantém três estudos de caso e cinco projetos adicionais. A grade reúne 32 competências com Excel e Canva.
+Sete páginas pré-renderizadas. PT/EN, dois temas, movimento reduzido e cristal compartilhado. O catálogo mantém três estudos de caso e cinco projetos adicionais. A grade reúne 35 competências.
 
-A trajetória usa a formatura escolar do SESI. O hero conserva o alter ego. A galeria tem 14 peças, incluindo as duas corujas distintas e cinco composições em 10 MINUTES. O filtro /artwork?filter=design recebe o link do Canva.
+C vem do primeiro semestre de ADS no SENAI Mariano Ferraz. PHP vem do terceiro semestre do técnico de Desenvolvimento de Sistemas. O [AugeBit](https://github.com/GabbeSant/augebit) tem PHP, SQL e commits de GabbeSant. A revisão não encontrou README na raiz nem uma delimitação das contribuições individuais. PHP fica com o relato acadêmico. Structured Text (ST) usa o vínculo existente com RonaldoV4, validado em estação física com CLP Rockwell e RSLogix 5000.
 
-Nocti pertence ao AURA, com modelagem 3D assistida por IA. A coruja japonesa foi criada para a mãe de Gabriel. O banner e os slides de Libras na Prática são referências privadas. Jefferson conduziu a implementação do projeto coletivo. RonaldoV4 usa Texto Estruturado. A participação em SMART 4.0 foi pontual.
+A foto escolar do SESI, a coruja pedagógica e Nocti do AURA mantêm seus contextos. A modelagem 3D de Nocti teve apoio de IA. A participação em SMART 4.0 foi pontual.
 
-## Antes de publicar
+A galeria exibe 9 obras públicas e 14 no desenvolvimento com a coleção privada. Libras na Prática foi excluído por decisão editorial do proprietário. Banner e slides permanecem privados.
 
-- Conferir créditos e permissões das imagens preexistentes de 10 MINUTES. e confirmar a autorização de uso da imagem da pessoa retratada antes de recolocar o banner. Os originais ficam na pasta privada ignorada pelo Git. Ver [ASSETS](ASSETS.md).
-- Continuam opcionais e-mail profissional, currículo, domínio e substituição das ilustrações provisórias da capa, mascote e café.
-- Originais locais em references/novas imagens devem permanecer fora da distribuição.
+## Pendências
+
+- Para publicar 10 MINUTES., recuperar créditos e confirmar permissões. A versão pública atual exclui os cinco estudos. Ver [ASSETS](ASSETS.md).
+- E-mail profissional, currículo, domínio e substituição das ilustrações provisórias continuam opcionais.

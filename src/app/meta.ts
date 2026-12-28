@@ -29,8 +29,8 @@ export function metadata(path: string, lang: Language) {
     project?.description[lang] ??
     (path === '/artwork'
       ? en
-        ? 'Original characters, fan art and graphic design studies by Gabriel Santoni.'
-        : 'Personagens autorais, fan arts e estudos de design gráfico de Gabriel Santoni.'
+        ? 'Original characters, traditional drawings and digital fan art by Gabriel Santoni.'
+        : 'Personagens autorais, desenhos tradicionais e fan arts digitais de Gabriel Santoni.'
       : path === '/projects'
         ? en
           ? 'Explore Gabriel Santoni’s projects by technology, from React and Java to industrial automation. Read the AURA, HEMEC and CaféSerra case studies.'

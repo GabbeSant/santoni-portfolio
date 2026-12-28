@@ -41,4 +41,6 @@
 <symbol id="st" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H5v16h3M16 4h3v16h-3M9 10l2 2-2 2m5 0h1"/></symbol>
 <symbol id="excel" viewBox="0 0 24 24" fill="currentColor"><path d="M8 2h14v20H8v-3h6V5H8zm8 3v4h4V5zm0 6v3h4v-3zm0 5v3h4v-3z" fill-rule="evenodd"/><path fill-rule="evenodd" d="M1 6h12v12H1zm2 2 2.7 4L3 16h2.5L7 13.5 8.5 16H11l-2.7-4L11 8H8.5L7 10.5 5.5 8z"/></symbol>
 <symbol id="canva" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="10.5"/><path stroke-width="2" d="M15 9c2-7-5-4-7 2s2 10 9 3"/></symbol>
+<symbol id="c" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 0 22.4 6v12L12 24 1.6 18V6zm6.6 8.2a7.6 7.6 0 1 0 0 7.6l-3.4-2a3.7 3.7 0 1 1 0-3.6z"/></symbol>
+<symbol id="php" viewBox="0 0 24 24" fill="none" stroke="currentColor"><ellipse cx="12" cy="12" rx="11.4" ry="6.3"/><g stroke-width="1.55" transform="skewX(-12) translate(2.5 0)"><path d="M4 16v-6h2.3c2.6 0 2.6 4 0 4H4"/><path d="M10 14V8m0 2h2.2q1.5 0 1.5 1.5V14M16 16v-6h2.3c2.6 0 2.6 4 0 4H16"/></g></symbol>
 </svg>

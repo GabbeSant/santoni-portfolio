@@ -228,11 +228,12 @@
 }
 @media (max-width: 520px) {
   .filter-rail button { padding-inline: 6px; font-size: 0.8rem; gap: 4px; }
-  .skill-filters { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 4px; }
+  .skill-filters { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; }
   .skill-filters button { grid-column: span 4; padding-inline: 1px; font-size: clamp(0.71rem, 3.3vw, 0.84rem); }
-  .skill-filters button:is(:first-child, :nth-child(4)) { grid-column: span 3; }
-  .skill-filters button:nth-child(5) { grid-column: span 6; }
+  .skill-filters button:nth-child(3) { grid-column: span 8; }
+  .skill-filters button:nth-child(-n+2) { grid-column: span 6; }
   .skill-board { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .skill-grid button span { overflow-wrap: anywhere; }
   .skill-grid button { gap: 7px; min-height: 89px; font-size: 0.76rem; }
   .skill-inspector {
     grid-row: var(--row3);

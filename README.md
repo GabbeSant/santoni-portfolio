@@ -1,6 +1,6 @@
-# Gabriel Santoni · Portfólio 0.3.0
+# Gabriel Santoni · Portfólio 0.3.1
 
-**Behind the Cube** reúne trajetória, arte, competências e oito projetos. Comece pelo [estado atual](docs/CURRENT_STATE.md), pelo [histórico de mudanças](CHANGELOG.md) ou pelo [guia de estudo](docs/STUDY_GUIDE.md).
+**Final Touches** reúne trajetória, arte, competências e oito projetos. Comece pelo [estado atual](docs/CURRENT_STATE.md), pelo [histórico de mudanças](CHANGELOG.md) ou pelo [guia de estudo](docs/STUDY_GUIDE.md).
 
 Site pessoal de Gabriel Santoni Espindola, desenvolvedor de software e estudante de Análise e Desenvolvimento de Sistemas em São Paulo. A capa usa o gesto da mão para apresentar um cubo interativo. O objeto volta em peças na seção de competências. As três matérias principais seguem a ordem AURA, HEMEC e CaféSerra.
 
@@ -42,13 +42,13 @@ Os testes usam Google Chrome instalado e sobem a prévia local se necessário. P
 ## O que explorar
 
 - `/` reúne capa, apresentação, projetos, competências, história, arte e contato. Clique no cubo ou use Enter. Clique no ouriço no final da página.
-- `/#skills` reúne 32 competências. Escolha uma categoria, use as setas na grade e siga os links da ficha. O cristal acompanha a escolha.
+- `/#skills` reúne 35 competências. Escolha uma categoria, use as setas na grade e siga os links da ficha. O cristal acompanha a escolha.
 - `/#archive` apresenta os cinco trabalhos adicionais. Abra os detalhes sem sair da página.
 - `/projects` filtra os oito trabalhos por área, tecnologia e texto. Experimente `/projects?tech=java&view=list`.
 - `/projects/aura` acompanha o desenho da Nocti até o protótipo e o aplicativo.
 - `/projects/hemec` mostra a evolução arquitetural e três telas reais da demonstração.
 - `/projects/cafeserra` permite percorrer o pipeline em dois ambientes. O diagrama é local e não inicia deploy.
-- `/artwork` exibe 14 peças, filtros e ampliação com setas e Escape.
+- `/artwork` exibe 9 obras em produção e 14 no desenvolvimento com os arquivos privados presentes. A ampliação aceita setas e Escape. Os cinco estudos de 10 MINUTES. ficam restritos à revisão local.
 - `/404` mostra o estado de endereço desconhecido.
 
 A interface começa em português brasileiro e tema escuro. Idioma, tema e pausa são persistidos quando o navegador permite. Movimento reduzido e ausência de WebGL mantêm uma alternativa em SVG.

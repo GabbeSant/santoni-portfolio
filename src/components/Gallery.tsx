@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
-import { art, illustration } from '../data/art'
+import { art, illustration, showStudies } from '../data/art'
 import { useLocale } from '../i18n'
 import { Icon, SectionTag } from './Graphics'
 
@@ -72,7 +72,7 @@ export function Gallery({ standalone = false }: { standalone?: boolean }) {
   const [params, setParams] = useSearchParams()
   const labels = {
     all: say('Todos', 'All'), traditional: say('Tradicional', 'Traditional'), digital: 'Digital',
-    design: say('Design gráfico', 'Graphic design'),
+    ...(showStudies && { design: say('Design gráfico', 'Graphic design') }),
     original: say('Autoral', 'Original'), fan: 'Fan art',
   }
   const requested = params.get('filter')
@@ -88,15 +88,15 @@ export function Gallery({ standalone = false }: { standalone?: boolean }) {
   return (
     <section className="studio section" id="artwork">
       <div className="wrapper">
-        <SectionTag no="04">{say('Ilustração e design', 'Illustration & design')}</SectionTag>
+        <SectionTag no="04">{showStudies ? say('Ilustração e design', 'Illustration & design') : say('Ilustração', 'Illustration')}</SectionTag>
         <div className="studio-intro">
           <Heading className="display" data-reveal>
             {say('Estúdio', 'Art')} <em>{say('de arte', 'studio')}</em>
           </Heading>
           <p>
             {say(
-              'Uma coruja para a sala de aula da minha mãe, outra para o AURA. Aqui reuni meus personagens, desenhos de fã e experiências com design gráfico.',
-              'One owl for my mother’s classroom, another for AURA. Here are my original characters, fan art and experiments in graphic design.',
+              'Uma coruja para a sala de aula da minha mãe, outra para o AURA. Aqui reuni meus personagens e desenhos de fã.',
+              'One owl for my mother’s classroom, another for AURA. Here are my original characters and fan art.',
             )}
           </p>
         </div>
@@ -113,7 +113,7 @@ export function Gallery({ standalone = false }: { standalone?: boolean }) {
         <div className="gallery">
           {slides.map((slide, i) => (
             <Fragment key={slide.slug}>
-              {slide.slug === '10-minutes-david' && (
+              {import.meta.env.LOCAL_STUDIES && slide.slug === '10-minutes-david' && (
                 <div className="collection">
                   <h2 className="subhead">10 MINUTES<em>.</em></h2>
                   <strong>{say('Estudos rápidos de composição gráfica.', 'Quick graphic composition studies.')}</strong>
@@ -121,7 +121,10 @@ export function Gallery({ standalone = false }: { standalone?: boolean }) {
                     'Uma série de experimentos visuais produzidos no Canva em aproximadamente dez minutos, explorando composição, cor e tipografia a partir de referências da cultura pop.',
                     'A series of visual experiments made in Canva in about ten minutes each, exploring composition, color and typography through pop culture references.',
                   )}</p>
-                  <p>{say('Editei e compus as peças com imagens preexistentes. Os personagens e as ilustrações pertencem aos respectivos autores.', 'I edited and composed these pieces using existing images. Characters and illustrations belong to their respective creators.')}</p>
+                  <p>{say(
+                    'Estudos pessoais de composição gráfica realizados no Canva. A edição, a tipografia e a composição visual são de Gabriel Santoni. As imagens e os personagens utilizados pertencem aos respectivos autores e titulares. Os materiais de referência foram encontrados na internet durante a época de produção, e suas fontes originais não puderam ser recuperadas.',
+                    'Personal graphic composition studies made in Canva. Editing, typography and visual composition by Gabriel Santoni. The images and characters belong to their respective creators and rights holders. The reference materials were found online when these studies were made, and their original sources could not be traced.',
+                  )}</p>
                 </div>
               )}
               <button data-kind={slide.category} onClick={() => setSelected(i)} aria-haspopup="dialog" data-reveal>
