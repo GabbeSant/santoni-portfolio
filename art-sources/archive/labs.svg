@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <defs>
+    <linearGradient id="lilac" x2=".85" y2="1">
+      <stop stop-color="#b994ff"/>
+      <stop offset=".53" stop-color="#7042f4"/>
+      <stop offset="1" stop-color="#39188f"/>
+    </linearGradient>
+    <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-17)">
+      <circle cx="4" cy="4" r="2.2" fill="#1b1175"/>
+    </pattern>
+    <pattern id="grid" width="46" height="46" patternUnits="userSpaceOnUse" patternTransform="skewX(-22)">
+      <path d="M0 46V0H46" stroke="#d1faff" fill="none" stroke-width="2"/>
+    </pattern>
+    <path id="star" d="M0-39Q2-3 33 0Q2 3 0 39Q-2 3-33 0Q-2-3 0-39"/>
+    <clipPath id="phone"><rect width="204" height="421" rx="16"/></clipPath>
+    <filter id="shadow" x="-40%" y="-40%" width="180%" height="200%">
+      <feDropShadow dx="6" dy="24" stdDeviation="20" flood-color="#170249" flood-opacity=".54"/>
+    </filter>
+    <path id="pointer" d="M0 0h9v9h9v9h9v9h9v9h9v9h9v9h9v9h9v9H44v9h9v18H35V90h-9V72h-8v9H9v9H0z"/>
+  </defs>
+  <rect width="960" height="540" fill="url(#lilac)"/>
+  <path fill="#331d99" d="M-86 540 874-14H902L62 540ZM224 540 990 112V540Z"/>
+  <path fill="#80f1fa" d="M-25 491 539-12H368L-25 232ZM545 540 959 287V408L653 540Z"/>
+  <path fill="#c6ffeb" d="m0 218 343-221h11L0 280zm527 322L960 264v9L542 540z"/>
+  <path fill="url(#dots)" opacity=".45" d="M0 0H465L0 392ZM960 160V540H667Z"/>
+  <rect width="960" height="540" fill="url(#grid)" opacity=".27"/>
+  <path fill="none" stroke="white" opacity=".78" d="M0 315 433 0M0 330 449 0M569 536 965 264"/>
+  <g transform="translate(67 105) rotate(-5.5 348 205)">
+    <rect x="-6" y="-33" width="708" height="452" rx="14" fill="#191238" filter="url(#shadow)"/>
+    <rect x="-4" y="-33" width="703" height="448" rx="12" fill="#f5f5ff" stroke="#191238" stroke-width="5"/>
+    <path fill="#32315f" d="M-1-19q0-11 11-11h674q12 0 12 12V1H-1Z"/>
+    <circle cx="17" cy="-15" r="5.6" fill="#ff8aaa"/>
+    <circle cx="35" cy="-15" r="5.6" fill="#ffdf59"/>
+    <circle cx="53" cy="-15" r="5.6" fill="#75ffdd"/>
+    <rect x="142" y="-22" width="413" height="14" rx="7" fill="#53528b"/>
+    <path d="M670-9 682-21m-12 0 12 12" stroke="#e0dbfe" stroke-width="2.5"/>
+    <image href="catalogo.png" width="696" height="414"/>
+  </g>
+  <g transform="translate(681 57) rotate(8 102 211)">
+    <rect x="-15" y="-11" width="228" height="448" rx="28" fill="#14122b" filter="url(#shadow)"/>
+    <rect x="-11" y="-12" width="226" height="445" rx="26" stroke="#b5beff" stroke-width="2.3" fill="#090b1b"/>
+    <rect width="204" height="421" rx="16" stroke="#8288ab" stroke-width="1.5"/>
+    <image href="catalogo-escuro.png" width="204" height="421" clip-path="url(#phone)"/>
+  </g>
+  <g transform="translate(342 341) rotate(-13) scale(1.19)" stroke-linejoin="round">
+    <use href="#pointer" fill="#39278e" stroke="#39278e" stroke-width="8" y="9"/>
+    <use href="#pointer" fill="#ffe72d" stroke="#161137" stroke-width="7"/>
+    <path d="M7 18V66" stroke="#fffbc0" stroke-width="4"/>
+    <path d="M-17-2H-40M-10-15-27-32M7-18V-44M23-9 36-22" fill="none" stroke="#2d174d" stroke-width="5"/>
+  </g>
+  <use href="#star" fill="#fffcc4" x="639" y="65"/>
+  <use href="#star" fill="#fff" transform="translate(863 468) scale(.84)"/>
+  <use href="#star" fill="#fbfaff" transform="translate(62 45) scale(.56)"/>
+  <use href="#star" fill="#affffc" transform="translate(35 360) scale(.74)"/>
+</svg>

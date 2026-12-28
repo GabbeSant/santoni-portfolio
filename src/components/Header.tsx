@@ -4,7 +4,7 @@ import { profile } from '../data/profile'
 import { useLocale } from '../i18n'
 import { Brand, External, Icon } from './Graphics'
 
-const items = ['home', 'projects', 'about', 'artwork', 'contact'] as const
+const items = ['home', 'projects', 'skills', 'about', 'artwork', 'contact'] as const
 type Section = (typeof items)[number]
 
 function useSection() {

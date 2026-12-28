@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <defs>
+    <linearGradient id="berry" x1=".2" x2=".8" y2="1">
+      <stop stop-color="#210644"/>
+      <stop offset=".45" stop-color="#751ba9"/>
+      <stop offset="1" stop-color="#370375"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".35" y2="1">
+      <stop stop-color="#d9fff6"/>
+      <stop offset=".48" stop-color="#19e5ec"/>
+      <stop offset="1" stop-color="#4e43d7"/>
+    </linearGradient>
+    <linearGradient id="shell" x2=".2" y2="1">
+      <stop stop-color="#6763d3"/>
+      <stop offset=".4" stop-color="#343471"/>
+      <stop offset="1" stop-color="#1d164f"/>
+    </linearGradient>
+    <linearGradient id="wallet" x2=".3" y2=".9">
+      <stop stop-color="#ff9763"/>
+      <stop offset=".6" stop-color="#ff375c"/>
+      <stop offset="1" stop-color="#bf1154"/>
+    </linearGradient>
+    <linearGradient id="gold" x1=".2" y1="0" x2=".5" y2=".95">
+      <stop stop-color="#fff7af"/>
+      <stop offset=".54" stop-color="#ffed32"/>
+      <stop offset="1" stop-color="#ff9b12"/>
+    </linearGradient>
+    <pattern id="dots" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <circle cx="5" cy="5" r="2.5" fill="#ec65fd"/>
+    </pattern>
+    <pattern id="stripes" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
+      <path d="M0 0H6V12H0Z" fill="#040622"/>
+    </pattern>
+    <path id="spark" d="M0-32Q3-2 27 0Q3 2 0 32Q-3 2-27 0Q-3-2 0-32"/>
+    <path id="plus" d="M-6-21H6V-6H20V6H6V21H-6V6H-20V-6H-6Z"/>
+    <path id="arrows" d="M0 0H19L46 32 19 64H0L28 32ZM33 0H52L79 32 52 64H33L61 32Z"/>
+    <g id="coin">
+      <circle cx="9" cy="8" r="51" fill="#bf5125" stroke="#300b48" stroke-width="7"/>
+      <circle r="51" fill="url(#gold)" stroke="#390e3f" stroke-width="6"/>
+      <circle r="38" fill="#ffad18" stroke="#ff8116" stroke-width="4"/>
+      <path d="M-41-10A43 43 0 0 1 16-40" stroke="#fff7b6" fill="none" stroke-width="6"/>
+      <path d="M0-30 22 0 0 30-22 0Z" fill="#ae4e1c"/>
+      <path d="M0-30 18-3-3 22-22 0Z" fill="#fff466"/>
+      <path d="M0-30-3 22-22 0Z" fill="#fffacd"/>
+    </g>
+    <path id="pad" d="M-102-92C-163-96-183-68-199-11C-217 47-222 122-181 125C-143 131-123 89-91 62C-73 48-49 55-33 49L33 49C49 55 73 48 91 62C123 89 143 131 181 125C222 122 217 47 199-11C183-68 163-96 102-92L60-83H-60Z"/>
+    <g id="button" stroke="#090936" stroke-width="5">
+      <circle cy="4" r="18" fill="#100e3d"/>
+      <circle r="18"/>
+      <path d="M-11-4Q-7-13 1-12" stroke="#fff" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    </g>
+    <g id="cartridge">
+      <path d="M-76-96H57L76-77V100H-76Z" fill="#101135" stroke="#0c062a" stroke-width="7"/>
+      <path d="M-74-94H55L73-76V91H-74Z" fill="url(#shell)" stroke="#55dfee" stroke-width="3"/>
+      <path d="M-63-81H54L62-71V32H-63Z" fill="url(#wallet)" stroke="#1b1037" stroke-width="6"/>
+      <path d="M-58 27 23-78H57L-28 27ZM-17 27 59-63V-47L0 27Z" fill="#ffc958"/>
+      <path d="M-42 61H42M-42 73H42" stroke="#171633" stroke-width="6" stroke-linecap="round"/>
+      <path d="M-42 64H42M-42 76H42" stroke="#8486d2" stroke-width="2"/>
+    </g>
+  </defs>
+  <path fill="url(#berry)" d="M0 0H960V540H0z"/>
+  <path fill="#912dd7" d="M0 0H163L426 218ZM307 0H540L485 241ZM692 0H960L534 243ZM960 314V423L548 287ZM0 361 495 243 0 480Z"/>
+  <path fill="#f425a0" d="M0 104 461 249 0 230ZM686 0H734L515 242ZM960 43 569 240 960 158ZM960 540H760L510 261ZM117 540 401 318 228 540Z"/>
+  <path fill="url(#dots)" opacity=".54" d="M0 0H399L110 239 0 233ZM655 0H960V178L534 264ZM0 540V381L426 306Z"/>
+  <path fill="#fca9f4" d="M0 258 384 254 0 274ZM166 0H185L455 227ZM939 0H955L562 214ZM960 379 550 283 960 352ZM301 540H317L445 309Z"/>
+  <path d="M0 415H960V540H0Z" fill="#120c44" opacity=".75"/>
+  <g stroke="#ff75ff" stroke-width="1.4" opacity=".6" fill="none">
+    <path d="M0 416H960M0 431H960M0 455H960M0 490H960M0 537H960"/>
+    <path d="m64 415-258 125M165 415-55 540M258 415 82 540M338 415l-88 125M415 415l-32 125M545 415l32 125M620 415l88 125M704 415l176 125M795 415l220 125M896 415l258 125"/>
+  </g>
+  <g transform="translate(130 275) rotate(-15)">
+    <rect x="-84" y="-69" width="161" height="136" rx="20" fill="#802844" stroke="#20072d" stroke-width="8"/>
+    <path d="M-63-55H61V37H-63Z" fill="#100932"/>
+    <rect x="-57" y="-87" width="107" height="76" rx="10" fill="#26d8dd" stroke="#190c3a" stroke-width="6" transform="rotate(-14)"/>
+    <path d="M-46-75H21" stroke="#fff" stroke-width="6" transform="rotate(-14)"/>
+    <rect x="-81" y="-43" width="159" height="120" rx="17" fill="url(#wallet)" stroke="#1c0731" stroke-width="7"/>
+    <rect x="-67" y="-30" width="132" height="94" rx="8" stroke="#ffb37f" stroke-width="3" stroke-dasharray="7 5" fill="none"/>
+    <rect x="8" y="-12" width="80" height="55" rx="18" fill="#b32e57" stroke="#2e102e" stroke-width="6"/>
+    <circle cx="34" cy="15" r="12" fill="url(#gold)" stroke="#5d1231" stroke-width="4"/>
+  </g>
+  <use href="#coin" transform="translate(157 122) rotate(23) scale(.89)"/>
+  <use href="#coin" transform="translate(62 170) rotate(-22) scale(.53)"/>
+  <use href="#arrows" transform="translate(222 236) scale(.56)" fill="#fff975"/>
+  <g transform="translate(475 227) rotate(-10) scale(.952)">
+    <path d="M-161-57V-107H-79V-71M161-57V-107H79V-71" fill="#121342" stroke="#100830" stroke-width="12" stroke-linejoin="round"/>
+    <use href="#pad" y="18" fill="#31166d" stroke="#14072e" stroke-width="11"/>
+    <use href="#pad" fill="url(#shell)" stroke="#131031" stroke-width="17"/>
+    <use href="#pad" fill="none" stroke="url(#rim)" stroke-width="8"/>
+    <path d="M-123 8Q-196 78-201 95Q-185 128-152 99L-84 35M123 8Q196 78 201 95Q185 128 152 99L84 35" fill="url(#stripes)" opacity=".6"/>
+    <g transform="translate(-111 -18)">
+      <circle r="59" fill="#201660" stroke="#7975d0" stroke-width="3"/>
+      <circle r="50" fill="#140e32"/>
+      <use href="#plus" fill="#109cb4" transform="translate(0 7) scale(2)"/>
+      <use href="#plus" fill="#a6fcfc" transform="scale(2)"/>
+      <path d="M-7-34H7V-27H-7Z" fill="#fff"/>
+    </g>
+    <g transform="translate(118 -16)">
+      <use href="#button" y="-33" fill="#40ffe0"/>
+      <use href="#button" y="33" fill="#ef45a7"/>
+      <use href="#button" x="-40" fill="#9292ff"/>
+      <use href="#button" x="40" fill="#ffdf28"/>
+    </g>
+    <path d="M-33-61H33L25-53H-25Z" fill="#2cfff8"/>
+    <path d="M-25-3H-8M8-3H25" stroke="#0e0c32" stroke-width="15" stroke-linecap="round"/>
+    <path d="M-25-6H-8M8-6H25" stroke="#a8b0ef" stroke-width="7" stroke-linecap="round"/>
+    <path d="M-64 34H64" stroke="#171332" stroke-width="7" stroke-dasharray="4 6"/>
+  </g>
+  <use href="#arrows" transform="translate(689 212) scale(.56)" fill="#fff975"/>
+  <g transform="translate(838 233) scale(.86)">
+    <use href="#cartridge" transform="translate(-20 -39) rotate(-13)"/>
+    <use href="#cartridge" transform="translate(0 -17) rotate(0)"/>
+    <use href="#cartridge" transform="translate(10 10) rotate(12)"/>
+    <circle cx="59" cy="71" r="58" fill="#0c1637"/>
+    <circle cx="59" cy="67" r="48" fill="#17f3bf" stroke="#b8fffe" stroke-width="4"/>
+    <path d="m35 69 16 16L84 49" fill="none" stroke="#0c1637" stroke-width="14"/>
+  </g>
+  <use href="#spark" fill="#fff" x="563" y="99"/>
+  <use href="#spark" fill="#fff" x="79" y="242"/>
+  <use href="#spark" fill="#fff" x="912" y="124"/>
+  <use href="#spark" fill="#fff" x="697" y="353"/>
+  <g transform="translate(190 409) skewX(-7)">
+    <rect width="592" height="81" fill="#100b35" stroke="#db93f8" stroke-width="3"/>
+    <path d="M462 0H592V81H462Z" fill="#64ffdb"/>
+    <g font-family="Consolas, monospace" font-size="29" font-weight="700">
+      <text x="20" y="51" fill="#fb83e8">POST</text>
+      <text x="96" y="51" fill="#fff" textLength="344" lengthAdjust="spacingAndGlyphs">/api/compras/{jogoId}</text>
+      <text x="484" y="54" fill="#171433" font-size="48">201</text>
+    </g>
+  </g>
+</svg>

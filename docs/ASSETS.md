@@ -1,5 +1,17 @@
 # Inventário visual e procedência
 
+## Novidades da v0.2.0
+
+O [inventário das cinco capas](ARCHIVE_ART.md) documenta as capturas dos repositórios, diagramas, matrizes e reprodução local. As imagens dos projetos usam dois tamanhos WebP. O diálogo solicita a maior variante quando necessário.
+
+`public/technology.svg` é um sprite servido pela mesma origem. O catálogo, as competências e o cristal usam os mesmos símbolos. O atributo `viewBox` preserva a escala original. A cor segue `currentColor`.
+
+- Os vetores de Java e Playwright vieram de [Devicon 2.17.0](https://github.com/devicons/devicon/tree/v2.17.0), variantes plain, com [licença MIT](../public/licenses/Devicon.txt).
+- Os outros 25 símbolos de marcas vieram de [Simple Icons 13.21.0](https://github.com/simple-icons/simple-icons/tree/13.21.0), com [CC0](../public/licenses/SimpleIcons.txt). Os pacotes foram lidos sem executar seus scripts. A licença da coleção não transfere direitos de marca. Os símbolos identificam ferramentas, sem indicação de patrocínio.
+- SQL, H2, JPA, CLP, lógica de contatos, integração industrial, desenho, arte digital, personagem, identidade, RFID e Texto Estruturado usam pictogramas próprios desta edição. React Native e Docker Hub compartilham os símbolos de suas famílias.
+
+O roteiro `npm run captures` registra capa, ficha, filtro, arquivo, diálogo, grade, lista e rotas. A imagem social é derivada da capa da build local. Refaça o build depois das capturas.
+
 ## Ilustrações provisórias
 
 Os três recursos abaixo foram gerados com ImageGen integrado para este projeto. São independentes das interfaces e ficam fora da galeria de desenhos de Gabriel. Consulte os [prompts registrados](IMAGE_PROMPTS.md).

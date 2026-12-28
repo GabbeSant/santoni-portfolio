@@ -5,6 +5,8 @@ import './styles/base.css'
 import './styles/cover.css'
 import './styles/content.css'
 import './styles/pages.css'
+import './styles/skills.css'
+import './styles/projects.css'
 
 const root = document.getElementById('root')!
 const tree = (
@@ -13,7 +15,9 @@ const tree = (
   </BrowserRouter>
 )
 const path = location.pathname.replace(/\/$/, '') || '/'
-if (root.dataset.page === path && document.documentElement.lang === 'pt-BR') {
+// O documento estático do catálogo representa a grade completa sem filtros.
+const customCatalog = path === '/projects' && location.search
+if (!customCatalog && root.dataset.page === path && document.documentElement.lang === 'pt-BR') {
   hydrateRoot(root, tree)
 } else {
   createRoot(root).render(tree)

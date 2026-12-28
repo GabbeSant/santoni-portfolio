@@ -52,7 +52,7 @@ Experimente alterar `--accent` em `src/styles/base.css`. Verifique os dois temas
 
 ## 5. Desmonte o cubo
 
-Entre em `src/three/scene.ts`. O renderizador escreve no canvas. A câmera define o enquadramento. O grupo reúne os objetos. A geometria define a caixa, e o material decide a cor de cada pixel. As duas instâncias de `ShaderMaterial` compartilham o relógio e o identificador da seção.
+Entre em `src/three/scene.ts`. O renderizador escreve no canvas. A câmera define o enquadramento. O grupo reúne os objetos. A geometria define a caixa, e o material decide a cor de cada pixel. As três instâncias de `ShaderMaterial` compartilham o relógio e o identificador da seção.
 
 ```ts
 const dt = Math.min(elapsed / 1000, 0.05)
@@ -64,7 +64,9 @@ time.value += dt
 A expressão que separa as oito peças usa três bits do índice. Para o índice 5, a representação binária é 101. Lendo do bit menos significativo para o mais significativo, obtemos X positivo, Y negativo e Z positivo. Confira com a linha real.
 
 ```ts
-piece.position.set(i & 1 ? a : -a, i & 2 ? a : -a, i & 4 ? a : -a)
+const rx = i & 1 ? a : -a
+const ry = i & 2 ? a : -a
+const rz = i & 4 ? a : -a
 ```
 
 **Experimento.** Faça uma tabela com as oito combinações. Altere localmente o deslocamento de `0.19` para `0.1` e observe a distância entre peças. Em `glass.ts` mude apenas o vetor de cor `cyan`. Identifique quais faces mudam quando a câmera vê o cubo de lado. Depois restaure os valores.
@@ -80,6 +82,28 @@ Abra a aba de rede com o cache desativado. Recarregue a página sem mover o pont
 Rode `npm run build` e abra `dist/projects/aura.html` no editor. Localize o título, a descrição e o nome da Nocti. Eles já estão no documento antes de executar JavaScript. A hidratação conecta o HTML aos componentes. Em seguida use `npm run preview` e atualize a rota no navegador. Teste `/artwork` e um endereço inexistente.
 
 **Exercício final.** Adicione ao arquivo um trabalho real que você saiba apresentar. Inclua a tradução e um link confirmado. Ajuste o teste para verificar o nome e a URL. Rode lint, build e a suíte inteira. Em seguida explique para outra pessoa onde o dado entra, onde é exibido e o que o teste protege.
+
+## 8. Acompanhe a escolha de Java
+
+Localize a entrada `java` em `src/data/technologies.ts`. O TypeScript usa `keyof typeof skills` para obter os nomes das chaves. Experimente escrever `'jvaa'` na stack do ETEGAMES e rode `npm run typecheck`. Corrija o erro antes de prosseguir. O tipo de uma tecnologia vem dos dados e dispensa uma segunda lista de nomes.
+
+Agora siga `relatedProjects('java')` em `src/data/projects.ts`. A função percorre oito trabalhos e verifica se a lista de cada um inclui o ID. Percorra mentalmente o mesmo caminho para Python. O helper `allTechnologies` inclui o primeiro backend do HEMEC. O catálogo pode mostrar tecnologias usadas pelo grupo. A ficha de uma competência deve explicar o alcance da contribuição pessoal.
+
+No componente `Skills`, os estados `filter` e `active` guardam a escolha. A lista visível e as contagens são calculadas a partir deles. Quando o filtro muda, o primeiro item da nova lista fica ativo. Pressione a seta direita em React. O foco, o botão marcado, a ficha e o símbolo no cristal devem passar juntos para Java. Tab permite sair da grade.
+
+## 9. Faça a URL explicar a tela
+
+Abra `/projects?tech=java&view=list`. Em `Catalog.tsx`, encontre a filtragem por tecnologia e texto. O filtro por categoria é aplicado depois para que os números de outras categorias continuem úteis. Busque `etegames` e verifique a URL. Abra o diálogo e feche com Escape. O botão original recebe o foco de volta. Pesquise uma palavra inexistente e limpe os filtros.
+
+Observe a união discriminada em `WorkItem`. Quando `work.kind === 'case'`, TypeScript sabe que existe um artigo. Quando o valor é `archive`, o código pode ler `cover` e `detail`. Isso substitui a leitura de posições numéricas da v0.1.
+
+## 10. Meça o que acontece depois da primeira pintura
+
+O React repassa o ID ao cristal por atributos do botão. O renderizador lê esses valores, interpola a luz e atualiza uma textura quando a seleção muda. Uma troca rápida pode concluir a decodificação de um ícone antigo depois da seleção atual. Encontre a comparação com `requested` em `emblem.ts` que impede essa troca indevida.
+
+Em `scene.ts`, siga `activate` ao rolar para fora das duas áreas. Compare cancelar o próximo quadro com liberar recursos ao sair da página. Rode `node scripts/webgl.mjs` depois da build e leia `.qa/webgl.json`. Compare geometria, texturas, chamadas por quadro e contagens após cada descarte. Um aumento do heap em poucas amostras pede um teste mais longo antes de concluir que existe vazamento.
+
+Rode `npm test -- tests/explore.spec.ts`. A suíte percorre as categorias, mede os desenhos SVG, verifica foco e associações, confirma a ordem do arquivo e combina filtros e idioma. O teste de documentos em `tests/portfolio.spec.ts` busca HTML antes da hidratação para encontrar âncoras ausentes. Como exercício, altere temporariamente um ID no SVG e observe qual verificação detecta o problema.
 
 ## Perguntas de entrevista
 

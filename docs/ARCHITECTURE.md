@@ -15,15 +15,20 @@
 | `App.tsx` | Controla tema e escolhe a página. O array de projetos cria as rotas dos estudos de caso. |
 | `Header.tsx` | Detecta a seção visível. Usa diálogo nativo no celular e fecha ao seguir uma âncora. |
 | `Hero.tsx` | Compõe arte transparente, SVG de fundo, tipografia HTML, cubo e três links diretos. |
-| `Projects.tsx` | Reaproveita visual, tecnologias e links entre home, arquivo e estudos. |
+| `Projects.tsx`, `ProjectArt.tsx`, `Tech.tsx` | Compartilham arte, tecnologias e links dos destaques. |
+| `ProjectCard.tsx` | Apresenta cards do arquivo e do catálogo. O diálogo nativo é reutilizado em competências. |
+| `Catalog.tsx` | Deriva resultados, contagens e modo de visualização dos parâmetros de busca. |
+| `Skills.tsx` | Controla filtro e tecnologia ativa, navegação por setas, evidências e entradas do cristal. |
 | `Case.tsx` | Usa campos do estudo para montar o artigo. Mostra evidências do AURA e HEMEC ou o diagrama do CaféSerra. |
 | `Gallery.tsx` | Contém a galeria e o diálogo de imagens usado também nos estudos. |
-| `About.tsx` | Reúne apresentação, experiências técnicas e percurso pessoal. |
+| `About.tsx` | Reúne apresentação e percurso pessoal. |
 | `useMotion.ts` | Coordena mídia reduzida, pausa e descarte dos dois módulos carregados após interação. |
 
 ## Estado e idioma
 
-Cada interação pequena tem um dono. O índice da imagem fica no diálogo, a categoria selecionada na galeria, a competência aberta no acordeão e a branch no diagrama. Os dados de um projeto são props. O desenho somente lê a preferência de idioma por meio de `useLocale`. Não há um armazenamento global de estado de negócio.
+Cada interação pequena tem um dono. O índice da imagem fica no diálogo, a tecnologia ativa em `Skills` e a branch no diagrama. O catálogo usa `useSearchParams` com substituição da entrada de histórico. O link do estudo guarda a busca em `location.state` para permitir o retorno à mesma seleção. A alteração de filtros mantém o foco do campo. A página sem parâmetros hidrata o catálogo completo em português. Uma consulta inicial com parâmetros usa `createRoot`, pois a grade filtrada pode diferir do HTML estático.
+
+O tipo `WorkItem` une artigos e projetos do arquivo por `kind`. `allTechnologies` inclui os IDs da primeira fase quando houver. `relatedProjects` faz a consulta inversa. Ferramentas do grupo podem constar do catálogo sem aparecer no painel de competências pessoais. O inventário e o sprite são locais. A execução em produção dispensa consultas ao GitHub.
 
 O script curto no início de `index.html` lê as preferências antes do CSS. As chaves são `santoni.theme`, `santoni.language` e `santoni.paused`. Leituras e gravações toleram ambientes sem armazenamento persistente. A primeira visita usa PT-BR e escuro. O visitante escolhe EN no cabeçalho. `i18next` mantém as duas tabelas de interface em memória. Conteúdo extenso usa pares tipados com `copy(pt, en)`. O inglês usa o mesmo endereço e os metadados mudam no navegador. O HTML que os robôs recebem está em português.
 

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <defs>
+    <linearGradient id="aqua" x1=".05" y1=".2" x2=".88" y2=".8">
+      <stop stop-color="#23efe9"/>
+      <stop offset=".47" stop-color="#16b7cd"/>
+      <stop offset="1" stop-color="#1556aa"/>
+    </linearGradient>
+    <linearGradient id="casing" x1=".5" y1=".05" x2=".6" y2=".94">
+      <stop stop-color="#cefbff"/>
+      <stop offset=".5" stop-color="#668dc4"/>
+      <stop offset="1" stop-color="#2c547d"/>
+    </linearGradient>
+    <linearGradient id="box" x1=".9" x2=".1" y2="1">
+      <stop stop-color="#ffdb41"/>
+      <stop offset=".6" stop-color="#ff9a16"/>
+      <stop offset="1" stop-color="#ff6414"/>
+    </linearGradient>
+    <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)">
+      <circle r="2" cx="4" cy="4" fill="#023872"/>
+    </pattern>
+    <pattern id="rail" width="42" height="42" patternTransform="skewX(-38)" patternUnits="userSpaceOnUse">
+      <path d="M0 0H16V42H0Z" fill="#1acee6"/>
+    </pattern>
+    <pattern id="barcode" width="8" height="30" patternUnits="userSpaceOnUse">
+      <path d="M0 0H2V30H0ZM3 0H4V30H3ZM5 0H7V30H5Z" fill="#16184a"/>
+    </pattern>
+    <filter id="shadow" x="-40%" y="-40%" width="180%" height="200%">
+      <feDropShadow dx="-24" dy="21" stdDeviation="16" flood-color="#02274f" flood-opacity=".48"/>
+    </filter>
+    <path id="arrow" d="M-8 0V-25H-20L0-46 20-25H8V0Z"/>
+    <path id="chevron" d="M0-34H20L46 0 20 34H0L26 0Z"/>
+    <path id="star" d="M0-35Q1-3 30 0Q1 3 0 35Q-1 3-30 0Q-1-3 0-35"/>
+  </defs>
+  <path fill="url(#aqua)" d="M0 0H960V540H0Z"/>
+  <path fill="#006697" d="M0 540V448L401-8H657L338 540Z"/>
+  <path fill="#09458a" d="M0 540 129 341 95 540ZM275 540 960 235V540Z"/>
+  <path fill="#fff" opacity=".57" d="M0 381 290 0H340L0 401ZM370 540 962 47V69Z"/>
+  <path d="M0 0H182L0 233ZM430 0 0 540H124L551 0ZM960 310 544 540H960Z" fill="url(#dots)" opacity=".4"/>
+  <path d="M0 417 348 0M0 329 251 0M730 540 960 436" fill="none" stroke="#b0f6ff" stroke-width="2"/>
+  <path fill="url(#rail)" d="M540 501H960V540H520Z"/>
+  <g transform="translate(192 63) rotate(3.4 346 211) scale(.942)">
+    <rect x="-18" y="-22" width="755" height="488" rx="20" fill="#0e204e" filter="url(#shadow)"/>
+    <rect x="-14" y="-21" width="751" height="482" rx="17" fill="url(#casing)" stroke="#081d42" stroke-width="4"/>
+    <rect x="-8" y="-16" width="740" height="472" rx="11" fill="#0f1728" stroke="#071734" stroke-width="4"/>
+    <image href="oee.png" width="720" height="445"/>
+  </g>
+  <g fill="#0f3d77" transform="translate(55 159) scale(.76)">
+    <use href="#chevron"/>
+    <use href="#chevron" x="38"/>
+    <use href="#chevron" x="76"/>
+  </g>
+  <g transform="translate(162 388) rotate(-10) scale(.89)" filter="url(#shadow)">
+    <g stroke="#0d2153" stroke-width="6" stroke-linejoin="round">
+      <path d="M-122-72V65L0 133 122 65V-72Z" fill="url(#box)"/>
+      <path d="M0-8V133L122 65V-72Z" fill="#d45b1f"/>
+      <path d="M-122-72 0-134 122-72 0-8Z" fill="#fff482"/>
+    </g>
+    <path d="M-120-68 0-6V7L-120-55Z" fill="#ffd13a" opacity=".78"/>
+    <path d="M-75-95 45-32V15L77-3V-50L-45-111Z" fill="#c26013"/>
+    <path d="M-75-95 45-32 77-50-45-111Z" fill="#ffae22"/>
+    <path d="M-112-67 0-8 116-69" stroke="#1c2254" stroke-width="4" fill="none"/>
+    <g transform="matrix(1 .53 0 1 -105 -29)">
+      <rect width="82" height="45" fill="#fff8df" stroke="#35213b" stroke-width="2"/>
+      <rect x="8" y="7" width="66" height="23" fill="url(#barcode)"/>
+      <path d="M8 36H47M53 36H73" stroke="#16184a" stroke-width="3"/>
+      <path d="M0 80H55M0 90H35" stroke="#9f351b" stroke-width="6"/>
+    </g>
+    <g transform="matrix(1 -.53 0 1 44 83)" fill="#221f38">
+      <use href="#arrow" transform="scale(.75)"/>
+      <use href="#arrow" transform="translate(36) scale(.75)"/>
+      <path d="M-16 9H51" stroke="#221f38" stroke-width="5"/>
+    </g>
+  </g>
+  <use href="#star" fill="#fff" x="90" y="281"/>
+  <use href="#star" fill="#fff" transform="translate(859 76) scale(.8)"/>
+</svg>

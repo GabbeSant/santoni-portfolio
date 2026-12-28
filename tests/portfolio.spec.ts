@@ -171,8 +171,13 @@ test('diagramas, competências e caminho desconhecido', async ({ page }) => {
   await page.goto('/nao-existe')
   await expect(page.locator('h1')).toContainText('404')
   await page.locator('.missing .btn').click()
-  await page.getByRole('button', { name: 'Back-end', exact: true }).click()
-  await expect(page.locator('#skill-1')).toBeVisible()
+  const backend = page.getByRole('button', { name: 'Back-end', exact: true })
+  await backend.click()
+  await expect(backend).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('.skill-grid')).not.toContainText('React')
+  await page.locator('.skill-grid').getByRole('button', { name: 'Java', exact: true }).click()
+  await expect(page.locator('.skill-detail h3')).toHaveText('Java')
+  await expect(page.locator('.skill-detail a[href="/projects/hemec"]')).toBeVisible()
 })
 
 test('redução de movimento sem importar o renderizador', async ({ page }) => {
@@ -180,6 +185,9 @@ test('redução de movimento sem importar o renderizador', async ({ page }) => {
   await page.locator('.hero-art .crystal').click()
   await expect(page.locator('.hero-art .flat-cube i')).toHaveCount(8)
   await expect(page.locator('.playback')).toBeHidden()
+  await page.locator('.skill-grid').getByRole('button', { name: 'Docker', exact: true }).click()
+  await expect(page.locator('.skills .flat-cube')).toBeVisible()
+  await expect(page.locator('.skill-detail a[href="/projects/cafeserra"]')).toBeVisible()
   expect(
     await page.evaluate(() =>
       performance.getEntriesByType('resource').some((e) => e.name.includes('/scene-')),
@@ -202,6 +210,10 @@ test('fallback sem WebGL e pausa persistente', async ({ page }) => {
   await page.mouse.move(760, 356)
   await page.waitForLoadState('networkidle')
   await expect(page.locator('.hero-art .flat-cube')).toBeVisible()
+  await expect(page.locator('canvas')).toHaveCount(0)
+  await page.locator('.skill-grid').getByRole('button', { name: 'Python', exact: true }).click()
+  await expect(page.locator('.skills .flat-cube')).toBeVisible()
+  await expect(page.locator('.skill-detail h3')).toHaveText('Python')
   await expect(page.locator('canvas')).toHaveCount(0)
   await page.locator('.playback').click()
   await page.reload()
@@ -229,12 +241,52 @@ test('cubo WebGL, recuperação de contexto, scroll e pausa', async ({ page }) =
   await expect(live).toBeVisible()
   await page.locator('.skills').scrollIntoViewIfNeeded()
   await expect(page.locator('.skills [data-live=true]')).toBeVisible()
+  await page.locator('.skill-grid').getByRole('button', { name: 'Java', exact: true }).click()
+  await expect(page.locator('.skills .crystal')).toHaveAttribute('data-category', 'backend')
+  await expect(page.locator('.skills .crystal')).toHaveAttribute('data-technology', 'java')
+  await expect(page.locator('.skills [data-live=true] canvas')).toBeVisible()
   await expect(page.locator('canvas')).toHaveCount(1)
   await page.locator('.playback').click()
   await expect(page.locator('canvas')).toHaveCount(0)
   await page.locator('.playback').click()
   await expect(page.locator('canvas')).toHaveCount(1)
 })
+
+test('documentos pré-renderizados e âncoras antes da hidratação', async ({ page }) => {
+  await page.goto('/')
+  const broken = await page.evaluate(async (routes) => {
+    const pages = new Map<string, Document>()
+    const failures: string[] = []
+    for (const path of routes) {
+      const response = await fetch(path)
+      const doc = new DOMParser().parseFromString(await response.text(), 'text/html')
+      const valid = response.ok || (path === '/404' && response.status === 404)
+      const prerendered = doc.getElementById('root')?.dataset.page === path && doc.querySelector('h1')
+      if (!valid || !prerendered) failures.push(path)
+      pages.set(path, doc)
+    }
+    for (const [path, doc] of pages) {
+      for (const link of doc.querySelectorAll('a[href]')) {
+        const url = new URL(link.getAttribute('href')!, location.origin + path)
+        if (url.origin !== location.origin) continue
+        if (url.pathname.endsWith('.pdf')) {
+          const pdf = await fetch(url, { method: 'HEAD' })
+          if (!pdf.ok || !pdf.headers.get('content-type')?.includes('application/pdf')) {
+            failures.push(url.href)
+          }
+          continue
+        }
+        const target = pages.get(url.pathname)
+        if (!target || (url.hash && !target.getElementById(url.hash.slice(1)))) {
+          failures.push(path + ' → ' + url.href)
+        }
+      }
+    }
+    return failures
+  }, paths)
+  expect(broken).toEqual([])
+})
+
 for (const route of paths) {
   test('axe WCAG A e AA ' + route, async ({ page }) => {
     await page.goto(route)

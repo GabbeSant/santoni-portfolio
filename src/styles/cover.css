@@ -133,7 +133,7 @@
   font-weight: 750;
   letter-spacing: -0.04em;
   line-height: 1.25;
-  margin: clamp(22px, 1.85vw, 38px) 0 clamp(26px, 2.45vw, 47px) 0.25vw;
+  margin: clamp(18px, 1.65vw, 35px) 0 0 0.25vw;
   animation: fly-in 0.55s 0.14s var(--ease) backwards;
 }
 .role i {
@@ -677,7 +677,7 @@
   }
   .role {
     font-size: clamp(1.07rem, 4.8vw, 1.6rem);
-    margin: 18px 0 20px 0.3vw;
+    margin: 16px 0 0 0.3vw;
   }
   .hero-copy .actions {
     gap: 10px;
@@ -802,4 +802,37 @@
   .hero-art .one {
     top: -57%;
   }
+}
+.available {
+  display: flex;
+  gap: 0.55em;
+  align-items: center;
+  min-height: 40px;
+  width: fit-content;
+  margin: 2px 0 clamp(12px, 1.05vw, 24px) 0.35vw;
+  color: var(--poster-text);
+  font-size: clamp(0.81rem, 1.03vw, 1.13rem);
+  font-weight: 700;
+}
+.available::before {
+  content: '';
+  flex: none;
+  width: 0.54em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--signal) 17%, transparent);
+  margin-right: 4px;
+}
+.available svg { color: var(--signal); }
+.available:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 900px) {
+  .available {
+    font-size: clamp(0.72rem, 3.08vw, 0.8rem);
+    margin-block: 0 6px;
+    gap: 5px;
+  }
+}
+@media (max-width: 700px) {
+  .available { min-height: 44px; margin-bottom: 2px; }
 }

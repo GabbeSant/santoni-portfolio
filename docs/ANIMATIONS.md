@@ -16,7 +16,11 @@ A animação termina removendo a transformação temporária. A inclinação ori
 
 `drift` movimenta os prismas menores. `shine` anima os brilhos. `levitate` sustenta o cristal SVG da capa até o canvas assumir. Um observador de interseção adiciona `.offscreen` ao pôster ao sair de cena e pausa as animações CSS. A mudança de estudo troca a chave do artigo e repete a entrada curta `page-in`.
 
-Links e botões usam transições entre estados. A cor indica o item ativo. A abertura do acordeão altera `aria-expanded`, o filtro e o ouriço usam `aria-pressed` e o cubo muda a descrição da ação no botão. O foco de teclado permanece visível.
+Links e botões usam transições entre estados. Filtros, tecnologia ativa e ouriço usam `aria-pressed`. O cubo muda a descrição da ação. O foco de teclado permanece visível.
+
+Na v0.2.0, `select-skill` desloca a nova ficha e os itens que entram em 6 px por 230 ms. A grade mantém os botões que continuam na lista. A animação da ficha usa a chave da tecnologia. O cristal fica fora desse trecho, preservando o mesmo canvas. O shader interpola cor e posição. A aproximação da face dura 420 ms. O diálogo de projeto usa a entrada `page-in` de 240 ms e fecha imediatamente.
+
+Com movimento reduzido ou pausa, a seleção continua atualizando a composição SVG, os textos e os links. A mudança de linha da ficha no celular ocorre pelo grid. Quando a seleção sair da janela, a interface reposiciona o botão sem rolagem animada.
 
 ## Como alterar e conferir
 
